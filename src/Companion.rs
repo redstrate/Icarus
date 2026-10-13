@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CompanionSheet {
@@ -258,9 +258,9 @@ impl<'a> IntoIterator for &'a CompanionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CompanionRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
     pub Adjective: i8,
     ///""

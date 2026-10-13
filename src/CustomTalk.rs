@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct ScriptElement {
-    pub ScriptInstruction: String,
+    pub ScriptInstruction: SeString,
     pub ScriptArg: u32,
 }
 #[derive(Debug, Clone)]
@@ -522,11 +522,11 @@ pub struct CustomTalkRow {
     ///""
     pub Script: [ScriptElement; 30],
     ///""
-    pub MainOption: String,
+    pub MainOption: SeString,
     ///""
-    pub SubOption: String,
+    pub SubOption: SeString,
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub IconActor: u32,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct OmikujiSheet {
@@ -93,9 +93,9 @@ impl<'a> IntoIterator for &'a OmikujiSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OmikujiRow {
     ///""
-    pub Fortune: String,
+    pub Fortune: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub GuidanceAdventure: i32,
     ///""

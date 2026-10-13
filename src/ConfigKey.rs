@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ConfigKeySheet {
@@ -98,9 +98,9 @@ impl<'a> IntoIterator for &'a ConfigKeySheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ConfigKeyRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
-    pub Label: String,
+    pub Label: SeString,
     ///""
     pub Unknown0: u16,
     ///""

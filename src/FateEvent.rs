@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct EventParametersElement {
@@ -410,5 +410,5 @@ pub struct FateEventRow {
     ///""
     pub EventParameters: [EventParametersElement; 8],
     ///""
-    pub Text: [String; 8],
+    pub Text: [SeString; 8],
 }

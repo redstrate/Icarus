@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GuildOrderSheet {
@@ -143,13 +143,13 @@ impl<'a> IntoIterator for &'a GuildOrderSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GuildOrderRow {
     ///""
-    pub Objective: String,
+    pub Objective: SeString,
     ///""
-    pub Description1: String,
+    pub Description1: SeString,
     ///""
-    pub Description2: String,
+    pub Description2: SeString,
     ///""
-    pub Description3: String,
+    pub Description3: SeString,
     ///""
     pub CompletionBonusExp: u32,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct DeepDungeonItemSheet {
@@ -118,13 +118,13 @@ impl<'a> IntoIterator for &'a DeepDungeonItemSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DeepDungeonItemRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Tooltip: String,
+    pub Tooltip: SeString,
     ///""
     pub Adjective: i8,
     ///""

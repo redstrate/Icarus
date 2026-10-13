@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ResidentMotionTypeSheet {
@@ -98,19 +98,19 @@ impl<'a> IntoIterator for &'a ResidentMotionTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ResidentMotionTypeRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
     ///""
-    pub Unknown3: String,
+    pub Unknown3: SeString,
     ///""
-    pub Unknown4: String,
+    pub Unknown4: SeString,
     ///""
-    pub Unknown5: String,
+    pub Unknown5: SeString,
     ///""
-    pub Unknown6: String,
+    pub Unknown6: SeString,
     ///""
-    pub Unknown7: String,
+    pub Unknown7: SeString,
 }

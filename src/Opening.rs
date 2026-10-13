@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct VariablesElement {
-    pub Name: String,
+    pub Name: SeString,
     pub Value: u32,
 }
 #[derive(Debug, Clone)]
@@ -557,7 +557,7 @@ pub struct OpeningRow {
     ///""
     pub Variables: [VariablesElement; 40],
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Quest: u32,
 }

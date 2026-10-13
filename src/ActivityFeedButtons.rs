@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ActivityFeedButtonsSheet {
@@ -83,13 +83,13 @@ impl<'a> IntoIterator for &'a ActivityFeedButtonsSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ActivityFeedButtonsRow {
     ///""
-    pub BannerURL: String,
+    pub BannerURL: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
-    pub Language: String,
+    pub Language: SeString,
     ///""
-    pub PictureURL: String,
+    pub PictureURL: SeString,
     ///""
     pub Unknown0: u8,
 }

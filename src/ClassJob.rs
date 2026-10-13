@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ClassJobSheet {
@@ -313,15 +313,15 @@ impl<'a> IntoIterator for &'a ClassJobSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClassJobRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Abbreviation: String,
+    pub Abbreviation: SeString,
     ///""
-    pub NameFemale: String,
+    pub NameFemale: SeString,
     ///""
     pub CanQueueForDuty: bool,
     ///""
-    pub NameEnglish: String,
+    pub NameEnglish: SeString,
     ///""
     pub ItemSoulCrystal: u32,
     ///""

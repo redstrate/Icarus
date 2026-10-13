@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct OrchestrionCategorySheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a OrchestrionCategorySheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OrchestrionCategoryRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Icon: u32,
     ///""

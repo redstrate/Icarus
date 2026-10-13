@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AttributiveSheet {
@@ -263,85 +263,85 @@ impl<'a> IntoIterator for &'a AttributiveSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AttributiveRow {
     ///""
-    pub JapaneseDemonstrative: String,
+    pub JapaneseDemonstrative: SeString,
     ///""
-    pub JapaneseDemonstrativePlural: String,
+    pub JapaneseDemonstrativePlural: SeString,
     ///""
-    pub EnglishConsonantSingular: String,
+    pub EnglishConsonantSingular: SeString,
     ///""
-    pub EnglishConsonantGeneric: String,
+    pub EnglishConsonantGeneric: SeString,
     ///""
-    pub EnglishConsonantPlural: String,
+    pub EnglishConsonantPlural: SeString,
     ///""
-    pub EnglishVowelSingular: String,
+    pub EnglishVowelSingular: SeString,
     ///""
-    pub EnglishVowelGeneric: String,
+    pub EnglishVowelGeneric: SeString,
     ///""
-    pub EnglishVowelPlural: String,
+    pub EnglishVowelPlural: SeString,
     ///""
-    pub GermanNominativeMasculine: String,
+    pub GermanNominativeMasculine: SeString,
     ///""
-    pub GermanNominativeFeminine: String,
+    pub GermanNominativeFeminine: SeString,
     ///""
-    pub GermanNominativeNeutral: String,
+    pub GermanNominativeNeutral: SeString,
     ///""
-    pub GermanNominativePlural: String,
+    pub GermanNominativePlural: SeString,
     ///""
-    pub GermanGenitiveMasculine: String,
+    pub GermanGenitiveMasculine: SeString,
     ///""
-    pub GermanGenitiveFeminine: String,
+    pub GermanGenitiveFeminine: SeString,
     ///""
-    pub GermanGenitiveNeutral: String,
+    pub GermanGenitiveNeutral: SeString,
     ///""
-    pub GermanGenitivePlural: String,
+    pub GermanGenitivePlural: SeString,
     ///""
-    pub GermanDativeMasculine: String,
+    pub GermanDativeMasculine: SeString,
     ///""
-    pub GermanDativeFeminine: String,
+    pub GermanDativeFeminine: SeString,
     ///""
-    pub GermanDativeNeutral: String,
+    pub GermanDativeNeutral: SeString,
     ///""
-    pub GermanDativePlural: String,
+    pub GermanDativePlural: SeString,
     ///""
-    pub GermanAccusativeMasculine: String,
+    pub GermanAccusativeMasculine: SeString,
     ///""
-    pub GermanAccusativeFeminine: String,
+    pub GermanAccusativeFeminine: SeString,
     ///""
-    pub GermanAccusativeNeutral: String,
+    pub GermanAccusativeNeutral: SeString,
     ///""
-    pub GermanAccusativePlural: String,
+    pub GermanAccusativePlural: SeString,
     ///""
-    pub FrenchMasculineConsonantBase: String,
+    pub FrenchMasculineConsonantBase: SeString,
     ///""
-    pub FrenchMasculineConsonantSingular: String,
+    pub FrenchMasculineConsonantSingular: SeString,
     ///""
-    pub FrenchMasculineConsonantPlural: String,
+    pub FrenchMasculineConsonantPlural: SeString,
     ///""
-    pub FrenchMasculineConsonantMass: String,
+    pub FrenchMasculineConsonantMass: SeString,
     ///""
-    pub FrenchMasculineVowelBase: String,
+    pub FrenchMasculineVowelBase: SeString,
     ///""
-    pub FrenchMasculineVowelSingular: String,
+    pub FrenchMasculineVowelSingular: SeString,
     ///""
-    pub FrenchMasculineVowelPlural: String,
+    pub FrenchMasculineVowelPlural: SeString,
     ///""
-    pub FrenchMasculineVowelMass: String,
+    pub FrenchMasculineVowelMass: SeString,
     ///""
-    pub FrenchFeminineConsonantBase: String,
+    pub FrenchFeminineConsonantBase: SeString,
     ///""
-    pub FrenchFeminineConsonantSingular: String,
+    pub FrenchFeminineConsonantSingular: SeString,
     ///""
-    pub FrenchFeminineConsonantPlural: String,
+    pub FrenchFeminineConsonantPlural: SeString,
     ///""
-    pub FrenchFeminineConsonantMass: String,
+    pub FrenchFeminineConsonantMass: SeString,
     ///""
-    pub FrenchFeminineVowelBase: String,
+    pub FrenchFeminineVowelBase: SeString,
     ///""
-    pub FrenchFeminineVowelSingular: String,
+    pub FrenchFeminineVowelSingular: SeString,
     ///""
-    pub FrenchFeminineVowelPlural: String,
+    pub FrenchFeminineVowelPlural: SeString,
     ///""
-    pub FrenchFeminineVowelMass: String,
+    pub FrenchFeminineVowelMass: SeString,
     ///""
-    pub Unknown40: String,
+    pub Unknown40: SeString,
 }

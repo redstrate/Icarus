@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WeaponTimelineSheet {
@@ -78,7 +78,7 @@ impl<'a> IntoIterator for &'a WeaponTimelineSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WeaponTimelineRow {
     ///""
-    pub File: String,
+    pub File: SeString,
     ///""
     pub NextWeaponTimeline: i16,
     ///""

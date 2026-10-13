@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct EmjVoiceNpcSheet {
@@ -212,9 +212,9 @@ pub struct EmjVoiceNpcRow {
     ///""
     pub VoLines: [u32; 25],
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub NameJapanese: String,
+    pub NameJapanese: SeString,
     ///""
     pub UnlockLink: u16,
     ///""

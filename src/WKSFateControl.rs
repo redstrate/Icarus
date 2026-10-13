@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WKSFateControlSheet {
@@ -73,9 +73,9 @@ impl<'a> IntoIterator for &'a WKSFateControlSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WKSFateControlRow {
     ///""
-    pub StartupText: String,
+    pub StartupText: SeString,
     ///""
-    pub RunningText: String,
+    pub RunningText: SeString,
     ///""
     pub Unknown0: u16,
 }

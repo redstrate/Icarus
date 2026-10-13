@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct WarpParamsElement {
-    pub Function: String,
+    pub Function: SeString,
     pub Argument: u32,
 }
 #[derive(Debug, Clone)]
@@ -217,13 +217,13 @@ pub struct WarpLogicRow {
     ///""
     pub WarpParams: [WarpParamsElement; 10],
     ///""
-    pub Question: String,
+    pub Question: SeString,
     ///""
-    pub ResponseYes: String,
+    pub ResponseYes: SeString,
     ///""
-    pub ResponseNo: String,
+    pub ResponseNo: SeString,
     ///""
-    pub WarpName: String,
+    pub WarpName: SeString,
     ///""
     pub Icon: u32,
     ///""

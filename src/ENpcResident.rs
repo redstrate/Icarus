@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ENpcResidentSheet {
@@ -113,11 +113,11 @@ impl<'a> IntoIterator for &'a ENpcResidentSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ENpcResidentRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
-    pub Title: String,
+    pub Title: SeString,
     ///""
     pub Adjective: i8,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct SkyIsland2MissionSheet {
@@ -188,15 +188,15 @@ impl<'a> IntoIterator for &'a SkyIsland2MissionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct SkyIsland2MissionRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
     ///""
-    pub Unknown3: String,
+    pub Unknown3: SeString,
     ///""
-    pub Unknown4: String,
+    pub Unknown4: SeString,
     ///""
     pub Item1: u32,
     ///""

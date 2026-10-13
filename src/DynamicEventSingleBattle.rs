@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct DynamicEventSingleBattleSheet {
@@ -78,7 +78,7 @@ impl<'a> IntoIterator for &'a DynamicEventSingleBattleSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DynamicEventSingleBattleRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
     pub Icon: u32,
     ///""

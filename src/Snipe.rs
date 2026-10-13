@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct SnipeDataElement {
@@ -651,41 +651,41 @@ pub struct SnipeRow {
     ///""
     pub Unknown11: u8,
     ///""
-    pub Objective0: String,
+    pub Objective0: SeString,
     ///""
-    pub Hint0: String,
+    pub Hint0: SeString,
     ///""
-    pub Objective1: String,
+    pub Objective1: SeString,
     ///""
-    pub Hint1: String,
+    pub Hint1: SeString,
     ///""
-    pub Unknown12: String,
+    pub Unknown12: SeString,
     ///""
-    pub Unknown13: String,
+    pub Unknown13: SeString,
     ///""
-    pub Unknown14: String,
+    pub Unknown14: SeString,
     ///""
-    pub Unknown15: String,
+    pub Unknown15: SeString,
     ///""
-    pub Unknown16: String,
+    pub Unknown16: SeString,
     ///""
-    pub Unknown17: String,
+    pub Unknown17: SeString,
     ///""
-    pub Unknown18: String,
+    pub Unknown18: SeString,
     ///""
-    pub ActionText: String,
+    pub ActionText: SeString,
     ///""
     pub Unknown19: u8,
     ///""
     pub Unknown20: u8,
     ///""
-    pub VFXFire: String,
+    pub VFXFire: SeString,
     ///""
-    pub VFXHit: String,
+    pub VFXHit: SeString,
     ///""
-    pub VFXMiss: String,
+    pub VFXMiss: SeString,
     ///""
-    pub VFXAdditional: String,
+    pub VFXAdditional: SeString,
     ///""
     pub LGBTargetMarker: u32,
     ///""

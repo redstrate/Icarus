@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct LoadingImageSheet {
@@ -63,5 +63,5 @@ impl<'a> IntoIterator for &'a LoadingImageSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct LoadingImageRow {
     ///""
-    pub FileName: String,
+    pub FileName: SeString,
 }

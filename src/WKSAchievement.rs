@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WKSAchievementSheet {
@@ -88,7 +88,7 @@ impl<'a> IntoIterator for &'a WKSAchievementSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WKSAchievementRow {
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub Unknown1: u32,
     ///""

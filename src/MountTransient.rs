@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MountTransientSheet {
@@ -73,9 +73,9 @@ impl<'a> IntoIterator for &'a MountTransientSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MountTransientRow {
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
-    pub DescriptionEnhanced: String,
+    pub DescriptionEnhanced: SeString,
     ///""
-    pub Tooltip: String,
+    pub Tooltip: SeString,
 }

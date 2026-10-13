@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CuttingGrassSheet {
@@ -115,7 +115,7 @@ impl<'a> IntoIterator for &'a CuttingGrassSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CuttingGrassRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///"Center of the playing area."
     pub PopRange: u32,
     ///"How much time the player has at the start of the game, in seconds."

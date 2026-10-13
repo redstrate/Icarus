@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct McGuffinUIDataSheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a McGuffinUIDataSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct McGuffinUIDataRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Icon: u32,
     ///""

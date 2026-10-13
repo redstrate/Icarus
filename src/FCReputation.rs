@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct FCReputationSheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a FCReputationSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct FCReputationRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub PointsToNext: u32,
     ///""

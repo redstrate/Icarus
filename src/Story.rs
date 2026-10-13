@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct StoryParamsElement {
-    pub Instruction: String,
+    pub Instruction: SeString,
     pub Argument: u32,
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -10748,7 +10748,7 @@ pub struct StoryRow {
     ///""
     pub StoryListener: [StoryListenerElement; 80],
     ///""
-    pub Script: String,
+    pub Script: SeString,
     ///""
     pub LayerSetTerritoryType: [u16; 2],
 }

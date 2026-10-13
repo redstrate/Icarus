@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct FishingSpotSheet {
@@ -185,11 +185,11 @@ impl<'a> IntoIterator for &'a FishingSpotSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct FishingSpotRow {
     ///""
-    pub BigFishOnReach: String,
+    pub BigFishOnReach: SeString,
     ///""
-    pub BigFishOnEnd: String,
+    pub BigFishOnEnd: SeString,
     ///""
-    pub BigFishOnRefresh: String,
+    pub BigFishOnRefresh: SeString,
     ///""
     pub Item: [u32; 10],
     ///""

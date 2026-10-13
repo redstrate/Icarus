@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct FishParameterSheet {
@@ -128,13 +128,13 @@ impl<'a> IntoIterator for &'a FishParameterSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct FishParameterRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
-    pub Unknown_70_1: String,
+    pub Unknown_70_1: SeString,
     ///""
-    pub Unknown_70_2: String,
+    pub Unknown_70_2: SeString,
     ///""
-    pub Unknown_70_3: String,
+    pub Unknown_70_3: SeString,
     ///""
     pub AchievementCredit: u32,
     ///""

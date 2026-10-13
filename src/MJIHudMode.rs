@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MJIHudModeSheet {
@@ -78,9 +78,9 @@ impl<'a> IntoIterator for &'a MJIHudModeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MJIHudModeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Title: String,
+    pub Title: SeString,
     ///""
     pub Icon: u32,
     ///""

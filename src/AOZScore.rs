@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AOZScoreSheet {
@@ -78,9 +78,9 @@ impl<'a> IntoIterator for &'a AOZScoreSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AOZScoreRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub Score: i32,
     ///""

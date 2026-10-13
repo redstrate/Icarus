@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct EventPathMoveSheet {
@@ -118,9 +118,9 @@ impl<'a> IntoIterator for &'a EventPathMoveSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct EventPathMoveRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
     pub Unknown2: u32,
     ///""

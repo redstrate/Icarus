@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct OmikujiGuidanceSheet {
@@ -73,9 +73,9 @@ impl<'a> IntoIterator for &'a OmikujiGuidanceSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OmikujiGuidanceRow {
     ///""
-    pub Type: String,
+    pub Type: SeString,
     ///""
-    pub Outcome: String,
+    pub Outcome: SeString,
     ///""
     pub Unknown2: bool,
 }

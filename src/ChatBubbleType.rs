@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ChatBubbleTypeSheet {
@@ -93,13 +93,13 @@ impl<'a> IntoIterator for &'a ChatBubbleTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ChatBubbleTypeRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
     ///""
-    pub Unknown3: String,
+    pub Unknown3: SeString,
     ///""
     pub Unknown4: u8,
     ///""

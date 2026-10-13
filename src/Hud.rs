@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct HudSheet {
@@ -73,9 +73,9 @@ impl<'a> IntoIterator for &'a HudSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct HudRow {
     ///""
-    pub DisplayName: String,
+    pub DisplayName: SeString,
     ///""
-    pub AddonName: String,
+    pub AddonName: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
 }

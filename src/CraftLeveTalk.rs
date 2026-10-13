@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CraftLeveTalkSheet {
@@ -342,5 +342,5 @@ pub struct CraftLeveTalkRow {
     ///""
     pub Unknown35: bool,
     ///""
-    pub Talk: [String; 6],
+    pub Talk: [SeString; 6],
 }

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct DefaultTalkParamsElement {
@@ -194,7 +194,7 @@ pub struct DefaultTalkRow {
     ///""
     pub DefaultTalkParams: [DefaultTalkParamsElement; 3],
     ///""
-    pub Text: [String; 3],
+    pub Text: [SeString; 3],
     ///""
     pub Unknown0: u32,
     ///""

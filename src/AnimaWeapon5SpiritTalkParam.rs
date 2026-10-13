@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AnimaWeapon5SpiritTalkParamSheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a AnimaWeapon5SpiritTalkParamSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AnimaWeapon5SpiritTalkParamRow {
     ///""
-    pub Prologue: String,
+    pub Prologue: SeString,
     ///""
-    pub Epilogue: String,
+    pub Epilogue: SeString,
 }

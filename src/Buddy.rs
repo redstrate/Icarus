@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct BuddySheet {
@@ -98,13 +98,13 @@ impl<'a> IntoIterator for &'a BuddySheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct BuddyRow {
     ///""
-    pub SoundEffect4: String,
+    pub SoundEffect4: SeString,
     ///""
-    pub SoundEffect3: String,
+    pub SoundEffect3: SeString,
     ///""
-    pub SoundEffect2: String,
+    pub SoundEffect2: SeString,
     ///""
-    pub SoundEffect1: String,
+    pub SoundEffect1: SeString,
     ///""
     pub QuestRequirement2: i32,
     ///""

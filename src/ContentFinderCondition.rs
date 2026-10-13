@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ContentFinderConditionSheet {
@@ -557,9 +557,9 @@ impl<'a> IntoIterator for &'a ContentFinderConditionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ContentFinderConditionRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub NameShort: String,
+    pub NameShort: SeString,
     ///""
     pub LevelingRoulette: bool,
     ///""
@@ -643,7 +643,7 @@ pub struct ContentFinderConditionRow {
     ///""
     pub CrystallineConflictRankedRoulette: bool,
     ///""
-    pub ShortCode: String,
+    pub ShortCode: SeString,
     ///"This would show Addon#102618, if not 0, but the row is empty."
     pub Unknown29: u32,
     ///""

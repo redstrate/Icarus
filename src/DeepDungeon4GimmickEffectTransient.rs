@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct DeepDungeon4GimmickEffectTransientSheet {
@@ -76,7 +76,7 @@ impl<'a> IntoIterator for &'a DeepDungeon4GimmickEffectTransientSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DeepDungeon4GimmickEffectTransientRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
 }

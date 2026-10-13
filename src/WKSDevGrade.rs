@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WKSDevGradeSheet {
@@ -193,15 +193,15 @@ impl<'a> IntoIterator for &'a WKSDevGradeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WKSDevGradeRow {
     ///""
-    pub StageFull: String,
+    pub StageFull: SeString,
     ///""
-    pub Stage: String,
+    pub Stage: SeString,
     ///""
-    pub IndexText2: String,
+    pub IndexText2: SeString,
     ///""
-    pub IndexText: String,
+    pub IndexText: SeString,
     ///""
-    pub IndexNpc: String,
+    pub IndexNpc: SeString,
     ///"The image displayed when entering the Cosmic Exploration zone on a server that is currently at this stage."
     pub Thumbnail: u32,
     ///""

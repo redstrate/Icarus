@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct TreasureHuntTextureSheet {
@@ -63,5 +63,5 @@ impl<'a> IntoIterator for &'a TreasureHuntTextureSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct TreasureHuntTextureRow {
     ///""
-    pub Texture: String,
+    pub Texture: SeString,
 }

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct StorySystemDefineSheet {
@@ -68,7 +68,7 @@ impl<'a> IntoIterator for &'a StorySystemDefineSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct StorySystemDefineRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
     pub DefineValue: u32,
 }

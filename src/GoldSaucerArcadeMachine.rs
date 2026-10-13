@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GoldSaucerArcadeMachineSheet {
@@ -326,13 +326,13 @@ pub struct GoldSaucerArcadeMachineRow {
     ///""
     pub Unknown19: u8,
     ///"Shown in the Duty List."
-    pub Name: String,
+    pub Name: SeString,
     ///"Shown in the Duty List below Description."
-    pub PayoutExplanation: String,
+    pub PayoutExplanation: SeString,
     ///"Shown in the Duty List."
-    pub Description: String,
+    pub Description: SeString,
     ///"Shown in the Duty List if this machine has multiple rounds."
-    pub TotalPayoutText: String,
+    pub TotalPayoutText: SeString,
     ///""
     pub FailImage: u32,
     ///""

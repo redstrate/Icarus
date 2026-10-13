@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct OrnamentTransientSheet {
@@ -63,5 +63,5 @@ impl<'a> IntoIterator for &'a OrnamentTransientSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OrnamentTransientRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
 }

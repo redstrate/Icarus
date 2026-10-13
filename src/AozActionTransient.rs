@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AozActionTransientSheet {
@@ -158,9 +158,9 @@ impl<'a> IntoIterator for &'a AozActionTransientSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AozActionTransientRow {
     ///""
-    pub Stats: String,
+    pub Stats: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub Icon: u32,
     ///""

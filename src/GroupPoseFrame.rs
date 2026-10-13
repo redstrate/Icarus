@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GroupPoseFrameSheet {
@@ -108,9 +108,9 @@ impl<'a> IntoIterator for &'a GroupPoseFrameSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GroupPoseFrameRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
-    pub GridText: String,
+    pub GridText: SeString,
     ///""
     pub Unknown0: u32,
     ///""

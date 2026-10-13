@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ActionSheet {
@@ -413,7 +413,7 @@ impl<'a> IntoIterator for &'a ActionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ActionRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub UnlockLink: u32,
     ///""

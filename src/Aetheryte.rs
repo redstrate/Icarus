@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AetheryteSheet {
@@ -185,9 +185,9 @@ impl<'a> IntoIterator for &'a AetheryteSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AetheryteRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
     pub Adjective: i8,
     ///""
@@ -201,7 +201,7 @@ pub struct AetheryteRow {
     ///""
     pub Article: i8,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
     pub Level: [u32; 4],
     ///""

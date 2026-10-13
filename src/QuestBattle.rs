@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestBattleParamsElement {
-    pub ScriptInstruction: String,
+    pub ScriptInstruction: SeString,
     pub ScriptValue: u32,
 }
 #[derive(Debug, Clone)]

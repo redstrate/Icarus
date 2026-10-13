@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct PvPSelectTraitSheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a PvPSelectTraitSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct PvPSelectTraitRow {
     ///""
-    pub Effect: String,
+    pub Effect: SeString,
     ///""
     pub Icon: u32,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct BeastReputationRankSheet {
@@ -78,9 +78,9 @@ impl<'a> IntoIterator for &'a BeastReputationRankSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct BeastReputationRankRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub AlliedNames: String,
+    pub AlliedNames: SeString,
     ///""
     pub Color: u32,
     ///""

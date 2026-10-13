@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CutsceneSheet {
@@ -108,7 +108,7 @@ impl<'a> IntoIterator for &'a CutsceneSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CutsceneRow {
     ///""
-    pub Path: String,
+    pub Path: SeString,
     ///""
     pub Unknown0: i32,
     ///""

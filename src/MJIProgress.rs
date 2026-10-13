@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MJIProgressSheet {
@@ -173,11 +173,11 @@ impl<'a> IntoIterator for &'a MJIProgressSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MJIProgressRow {
     ///""
-    pub Vision: String,
+    pub Vision: SeString,
     ///""
-    pub Objective: String,
+    pub Objective: SeString,
     ///""
-    pub PreviousObjective: String,
+    pub PreviousObjective: SeString,
     ///""
     pub Unknown0: u16,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct XBMItemSheet {
@@ -128,15 +128,15 @@ impl<'a> IntoIterator for &'a XBMItemSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct XBMItemRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
-    pub ShortDescription: String,
+    pub ShortDescription: SeString,
     ///""
     pub Adjective: i8,
     ///""

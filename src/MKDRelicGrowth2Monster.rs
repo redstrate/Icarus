@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MKDRelicGrowth2MonsterSheet {
@@ -82,7 +82,7 @@ impl<'a> IntoIterator for &'a MKDRelicGrowth2MonsterSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MKDRelicGrowth2MonsterRow {
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub Unknown1: u32,
     ///""

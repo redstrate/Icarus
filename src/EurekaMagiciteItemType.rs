@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct EurekaMagiciteItemTypeSheet {
@@ -67,5 +67,5 @@ impl<'a> IntoIterator for &'a EurekaMagiciteItemTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct EurekaMagiciteItemTypeRow {
     ///""
-    pub Type: String,
+    pub Type: SeString,
 }

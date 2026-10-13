@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct IKDRouteSheet {
@@ -122,7 +122,7 @@ impl<'a> IntoIterator for &'a IKDRouteSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct IKDRouteRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Spot: [u32; 3],
     ///""

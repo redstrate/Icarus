@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct PhantomWeaponExTodoSheet {
@@ -68,7 +68,7 @@ impl<'a> IntoIterator for &'a PhantomWeaponExTodoSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct PhantomWeaponExTodoRow {
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
     pub Unknown1: u32,
 }

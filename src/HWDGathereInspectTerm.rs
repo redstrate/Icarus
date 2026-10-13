@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct HWDGathereInspectTermSheet {
@@ -67,5 +67,5 @@ impl<'a> IntoIterator for &'a HWDGathereInspectTermSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct HWDGathereInspectTermRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
 }

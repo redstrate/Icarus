@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AirshipExplorationParamTypeSheet {
@@ -68,5 +68,5 @@ impl<'a> IntoIterator for &'a AirshipExplorationParamTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AirshipExplorationParamTypeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
 }

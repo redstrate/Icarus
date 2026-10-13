@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct RecastNavimeshSheet {
@@ -233,7 +233,7 @@ impl<'a> IntoIterator for &'a RecastNavimeshSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct RecastNavimeshRow {
     ///"Corresponds to Name from TerritoryType."
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub TileSize: f32,
     ///""

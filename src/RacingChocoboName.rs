@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct RacingChocoboNameSheet {
@@ -63,5 +63,5 @@ impl<'a> IntoIterator for &'a RacingChocoboNameSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct RacingChocoboNameRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
 }

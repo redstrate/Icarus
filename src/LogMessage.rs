@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct LogMessageSheet {
@@ -88,7 +88,7 @@ impl<'a> IntoIterator for &'a LogMessageSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct LogMessageRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
     pub LogKind: u16,
     ///"1 << 0 (0x1) = Print in Chat\n /// 1 << 2 (0x4) = WideText (layer 5, top)\n /// 1 << 3 (0x8) = ErrorText (not forced)\n /// 1 << 4 (0x10) = Text (no icons, no sounds)\n /// 1 << 5 (0x20) = WideText (layer 5, bottom, short)\n /// 1 << 6 (0x40) = WideText (layer 5, bottom, long)\n /// 1 << 7 (0x80) = PoisonText (layer 10)\n /// 1 << 8 (0x100) = ErrorText (forced)\n /// 1 << 9 (0x200) = WideText (layer 10, bottom, short)\n /// 1 << 10 (0x0400) = WideText (layer 10, bottom, long)\n /// 1 << 11 (0x0800) = GimmickHint (Info)\n /// 1 << 12 (0x1000) = GimmickHint (Warning)\n /// "

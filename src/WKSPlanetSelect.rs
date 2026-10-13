@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WKSPlanetSelectSheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a WKSPlanetSelectSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WKSPlanetSelectRow {
     ///""
-    pub Blurb: String,
+    pub Blurb: SeString,
     ///""
     pub Name: u32,
     ///""

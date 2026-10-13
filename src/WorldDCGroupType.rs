@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WorldDCGroupTypeSheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a WorldDCGroupTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WorldDCGroupTypeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub PvPRegion: u16,
     ///""

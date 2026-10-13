@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GlassesStyleSheet {
@@ -180,11 +180,11 @@ impl<'a> IntoIterator for &'a GlassesStyleSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GlassesStyleRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Adjective: i8,
     ///""

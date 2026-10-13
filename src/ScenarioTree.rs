@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ScenarioTreeSheet {
@@ -93,7 +93,7 @@ impl<'a> IntoIterator for &'a ScenarioTreeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ScenarioTreeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub Addon: u32,
     ///""

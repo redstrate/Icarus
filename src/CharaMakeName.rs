@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CharaMakeNameSheet {
@@ -308,103 +308,103 @@ impl<'a> IntoIterator for &'a CharaMakeNameSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CharaMakeNameRow {
     ///""
-    pub HyurMidlanderMale: String,
+    pub HyurMidlanderMale: SeString,
     ///""
-    pub HyurMidlanderFemale: String,
+    pub HyurMidlanderFemale: SeString,
     ///""
-    pub HyurMidlanderLastName: String,
+    pub HyurMidlanderLastName: SeString,
     ///""
-    pub HyurHighlanderMale: String,
+    pub HyurHighlanderMale: SeString,
     ///""
-    pub HyurHighlanderFemale: String,
+    pub HyurHighlanderFemale: SeString,
     ///""
-    pub HyurHighlanderLastName: String,
+    pub HyurHighlanderLastName: SeString,
     ///""
-    pub ElezenMale: String,
+    pub ElezenMale: SeString,
     ///""
-    pub ElezenFemale: String,
+    pub ElezenFemale: SeString,
     ///""
-    pub ElezenWildwoodLastName: String,
+    pub ElezenWildwoodLastName: SeString,
     ///""
-    pub ElezenDuskwightLastName: String,
+    pub ElezenDuskwightLastName: SeString,
     ///""
-    pub MiqoteSunMale: String,
+    pub MiqoteSunMale: SeString,
     ///""
-    pub MiqoteSunFemale: String,
+    pub MiqoteSunFemale: SeString,
     ///""
-    pub MiqoteSunMaleLastName: String,
+    pub MiqoteSunMaleLastName: SeString,
     ///""
-    pub MiqoteSunFemaleLastName: String,
+    pub MiqoteSunFemaleLastName: SeString,
     ///""
-    pub MiqoteMoonMale: String,
+    pub MiqoteMoonMale: SeString,
     ///""
-    pub MiqoteMoonFemale: String,
+    pub MiqoteMoonFemale: SeString,
     ///""
-    pub MiqoteMoonLastname: String,
+    pub MiqoteMoonLastname: SeString,
     ///""
-    pub LalafellPlainsfolkFirstNameStart: String,
+    pub LalafellPlainsfolkFirstNameStart: SeString,
     ///""
-    pub LalafellPlainsfolkLastNameStart: String,
+    pub LalafellPlainsfolkLastNameStart: SeString,
     ///""
-    pub LalafellPlainsfolkEndOfNames: String,
+    pub LalafellPlainsfolkEndOfNames: SeString,
     ///""
-    pub LalafellDunesfolkMale: String,
+    pub LalafellDunesfolkMale: SeString,
     ///""
-    pub LalafellDunesfolkMaleLastName: String,
+    pub LalafellDunesfolkMaleLastName: SeString,
     ///""
-    pub LalafellDunesfolkFemale: String,
+    pub LalafellDunesfolkFemale: SeString,
     ///""
-    pub LalafellDunesfolkFemaleLastName: String,
+    pub LalafellDunesfolkFemaleLastName: SeString,
     ///""
-    pub RoegadynSeaWolfMale: String,
+    pub RoegadynSeaWolfMale: SeString,
     ///""
-    pub RoegadynSeaWolfMaleLastName: String,
+    pub RoegadynSeaWolfMaleLastName: SeString,
     ///""
-    pub RoegadynSeaWolfFemale: String,
+    pub RoegadynSeaWolfFemale: SeString,
     ///""
-    pub RoegadynSeaWolfFemaleLastName: String,
+    pub RoegadynSeaWolfFemaleLastName: SeString,
     ///""
-    pub RoegadynHellsguardFirstName: String,
+    pub RoegadynHellsguardFirstName: SeString,
     ///""
-    pub RoegadynHellsguardMaleLastName: String,
+    pub RoegadynHellsguardMaleLastName: SeString,
     ///""
-    pub RoegadynHellsguardFemaleLastName: String,
+    pub RoegadynHellsguardFemaleLastName: SeString,
     ///""
-    pub AuRaRaenMale: String,
+    pub AuRaRaenMale: SeString,
     ///""
-    pub AuRaRaenFemale: String,
+    pub AuRaRaenFemale: SeString,
     ///""
-    pub AuRaRaenLastName: String,
+    pub AuRaRaenLastName: SeString,
     ///""
-    pub AuRaXaelaMale: String,
+    pub AuRaXaelaMale: SeString,
     ///""
-    pub AuRaXaelaFemale: String,
+    pub AuRaXaelaFemale: SeString,
     ///""
-    pub AuRaXaelaLastName: String,
+    pub AuRaXaelaLastName: SeString,
     ///""
-    pub HrothgarHellionsFirstName: String,
+    pub HrothgarHellionsFirstName: SeString,
     ///""
-    pub HrothgarHellionsLastName: String,
+    pub HrothgarHellionsLastName: SeString,
     ///""
-    pub HrothgarLostFirstName: String,
+    pub HrothgarLostFirstName: SeString,
     ///""
-    pub HrothgarLostLastName: String,
+    pub HrothgarLostLastName: SeString,
     ///""
-    pub Unknown0: String,
+    pub Unknown0: SeString,
     ///""
-    pub Unknown1: String,
+    pub Unknown1: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
     ///""
-    pub VieraFirstName: String,
+    pub VieraFirstName: SeString,
     ///""
-    pub VieraRavaLastName: String,
+    pub VieraRavaLastName: SeString,
     ///""
-    pub VieraVeenaLastName: String,
+    pub VieraVeenaLastName: SeString,
     ///""
-    pub Unknown_70_1: String,
+    pub Unknown_70_1: SeString,
     ///""
-    pub Unknown_70_2: String,
+    pub Unknown_70_2: SeString,
     ///""
-    pub Unknown_70_3: String,
+    pub Unknown_70_3: SeString,
 }

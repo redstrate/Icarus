@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GuildleveAssignmentSheet {
@@ -115,7 +115,7 @@ impl<'a> IntoIterator for &'a GuildleveAssignmentSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GuildleveAssignmentRow {
     ///""
-    pub Type: String,
+    pub Type: SeString,
     ///""
     pub AssignmentTalk: u32,
     ///""

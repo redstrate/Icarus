@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct DawnMemberUIParamSheet {
@@ -78,11 +78,11 @@ impl<'a> IntoIterator for &'a DawnMemberUIParamSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct DawnMemberUIParamRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub ClassPlural: String,
+    pub ClassPlural: SeString,
     ///""
     pub VoiceLine: u32,
     ///""
-    pub ClassSingular: String,
+    pub ClassSingular: SeString,
 }

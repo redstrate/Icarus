@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct LogKindSheet {
@@ -78,7 +78,7 @@ impl<'a> IntoIterator for &'a LogKindSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct LogKindRow {
     ///""
-    pub Format: String,
+    pub Format: SeString,
     ///""
     pub Unknown0: u8,
     ///""

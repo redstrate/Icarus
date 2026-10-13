@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct PerformSheet {
@@ -127,11 +127,11 @@ pub struct PerformRow {
     ///""
     pub AnimationPlay02: u16,
     ///""
-    pub Instrument: String,
+    pub Instrument: SeString,
     ///""
     pub ModelKey: u64,
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub UnlockLink: i32,
     ///""

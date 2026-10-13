@@ -5,11 +5,11 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestParamsElement {
-    pub ScriptInstruction: String,
+    pub ScriptInstruction: SeString,
     pub ScriptArg: u32,
 }
 #[derive(Clone, Debug, PartialEq)]
@@ -8716,7 +8716,7 @@ impl<'a> IntoIterator for &'a QuestSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub QuestParams: [QuestParamsElement; 50],
     ///""
@@ -8788,7 +8788,7 @@ pub struct QuestRow {
     ///""
     pub OptionalItemIsHQReward: [bool; 5],
     ///""
-    pub Id: String,
+    pub Id: SeString,
     ///""
     pub PreviousQuest: [u32; 3],
     ///""

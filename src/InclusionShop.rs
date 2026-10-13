@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct InclusionShopSheet {
@@ -225,7 +225,7 @@ impl<'a> IntoIterator for &'a InclusionShopSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct InclusionShopRow {
     ///""
-    pub ShopName: String,
+    pub ShopName: SeString,
     ///""
     pub Category: [u16; 30],
     ///""

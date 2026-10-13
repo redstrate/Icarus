@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Clone, Debug, PartialEq)]
 pub struct HugeCraftworksTurnInParamElement {
@@ -609,7 +609,7 @@ pub struct HugeCraftworksNpcRow {
     ///""
     pub HugeCraftworksRewardParam: [HugeCraftworksRewardParamElement; 6],
     ///""
-    pub Transient: String,
+    pub Transient: SeString,
     ///""
     pub EventNpc: u32,
     ///""

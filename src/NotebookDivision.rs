@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct NotebookDivisionSheet {
@@ -152,7 +152,7 @@ impl<'a> IntoIterator for &'a NotebookDivisionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct NotebookDivisionRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub QuestUnlock: u32,
     ///""

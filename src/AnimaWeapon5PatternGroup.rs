@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct AnimaWeapon5PatternGroupSheet {
@@ -68,5 +68,5 @@ impl<'a> IntoIterator for &'a AnimaWeapon5PatternGroupSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct AnimaWeapon5PatternGroupRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
 }

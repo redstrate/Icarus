@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WarpSheet {
@@ -118,9 +118,9 @@ impl<'a> IntoIterator for &'a WarpSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WarpRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Question: String,
+    pub Question: SeString,
     ///""
     pub PopRange: u32,
     ///""

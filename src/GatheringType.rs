@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GatheringTypeSheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a GatheringTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GatheringTypeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub IconMain: i32,
     ///""

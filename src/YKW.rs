@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct YKWSheet {
@@ -105,7 +105,7 @@ impl<'a> IntoIterator for &'a YKWSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct YKWRow {
     ///""
-    pub Transient: String,
+    pub Transient: SeString,
     ///""
     pub Item: u32,
     ///""

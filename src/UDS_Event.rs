@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct UDS_EventSheet {
@@ -230,9 +230,9 @@ impl<'a> IntoIterator for &'a UDS_EventSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct UDS_EventRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
-    pub Type: String,
+    pub Type: SeString,
     ///""
     pub Property: [i32; 32],
 }

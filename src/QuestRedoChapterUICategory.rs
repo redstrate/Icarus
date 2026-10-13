@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct QuestRedoChapterUICategorySheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a QuestRedoChapterUICategorySheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestRedoChapterUICategoryRow {
     ///""
-    pub Expac: String,
+    pub Expac: SeString,
     ///""
     pub Unknown0: u8,
 }

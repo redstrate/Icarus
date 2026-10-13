@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct WKSEmergencyInfoTextSheet {
@@ -67,5 +67,5 @@ impl<'a> IntoIterator for &'a WKSEmergencyInfoTextSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct WKSEmergencyInfoTextRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
 }

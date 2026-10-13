@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct TripleTriadRuleSheet {
@@ -93,9 +93,9 @@ impl<'a> IntoIterator for &'a TripleTriadRuleSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct TripleTriadRuleRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Description: String,
+    pub Description: SeString,
     ///""
     pub Unknown0: i32,
     ///""

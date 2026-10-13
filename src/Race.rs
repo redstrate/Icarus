@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct RaceSheet {
@@ -118,9 +118,9 @@ impl<'a> IntoIterator for &'a RaceSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct RaceRow {
     ///""
-    pub Masculine: String,
+    pub Masculine: SeString,
     ///""
-    pub Feminine: String,
+    pub Feminine: SeString,
     ///""
     pub RSEMBody: i32,
     ///""

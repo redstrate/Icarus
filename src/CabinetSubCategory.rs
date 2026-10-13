@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct CabinetSubCategorySheet {
@@ -68,7 +68,7 @@ impl<'a> IntoIterator for &'a CabinetSubCategorySheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CabinetSubCategoryRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
     pub MenuOrder: u16,
 }

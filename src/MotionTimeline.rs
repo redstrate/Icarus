@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MotionTimelineSheet {
@@ -98,7 +98,7 @@ impl<'a> IntoIterator for &'a MotionTimelineSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MotionTimelineRow {
     ///""
-    pub Filename: String,
+    pub Filename: SeString,
     ///""
     pub BlendGroup: u8,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct ExVersionSheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a ExVersionSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ExVersionRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///"Equivalent to the last quest in column 6 of ScenarioTree"
     pub MenuScreen: u32,
     ///"Can be used in various places for UI elements."

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct PlayerSearchSubLocationSheet {
@@ -93,11 +93,11 @@ impl<'a> IntoIterator for &'a PlayerSearchSubLocationSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct PlayerSearchSubLocationRow {
     ///""
-    pub Name0: String,
+    pub Name0: SeString,
     ///""
-    pub Name1: String,
+    pub Name1: SeString,
     ///""
-    pub Name2: String,
+    pub Name2: SeString,
     ///""
     pub PlaceName: i32,
     ///"The UI category this appears in."

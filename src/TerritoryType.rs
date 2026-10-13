@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct TerritoryTypeSheet {
@@ -288,9 +288,9 @@ impl<'a> IntoIterator for &'a TerritoryTypeSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct TerritoryTypeRow {
     ///""
-    pub Name: String,
+    pub Name: SeString,
     ///""
-    pub Bg: String,
+    pub Bg: SeString,
     ///""
     pub ArrayEventHandler: u32,
     ///""

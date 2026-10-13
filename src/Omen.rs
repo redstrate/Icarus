@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct OmenSheet {
@@ -88,9 +88,9 @@ impl<'a> IntoIterator for &'a OmenSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct OmenRow {
     ///""
-    pub Path: String,
+    pub Path: SeString,
     ///""
-    pub PathAlly: String,
+    pub PathAlly: SeString,
     ///""
     pub Type: u8,
     ///""

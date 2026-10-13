@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct NpcYellSheet {
@@ -133,7 +133,7 @@ impl<'a> IntoIterator for &'a NpcYellSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct NpcYellRow {
     ///""
-    pub Text: String,
+    pub Text: SeString,
     ///""
     pub Unknown6: f32,
     ///""

@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct QuickChatSheet {
@@ -83,7 +83,7 @@ impl<'a> IntoIterator for &'a QuickChatSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuickChatRow {
     ///""
-    pub NameAction: String,
+    pub NameAction: SeString,
     ///""
     pub Icon: i32,
     ///""

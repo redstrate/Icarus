@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct MountSheet {
@@ -328,9 +328,9 @@ impl<'a> IntoIterator for &'a MountSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct MountRow {
     ///""
-    pub Singular: String,
+    pub Singular: SeString,
     ///""
-    pub Plural: String,
+    pub Plural: SeString,
     ///""
     pub Adjective: i8,
     ///""
@@ -344,11 +344,11 @@ pub struct MountRow {
     ///""
     pub Article: i8,
     ///""
-    pub WhistlePath: String,
+    pub WhistlePath: SeString,
     ///""
-    pub Unknown2: String,
+    pub Unknown2: SeString,
     ///""
-    pub DismountSCDPath: String,
+    pub DismountSCDPath: SeString,
     ///""
     pub ModelChara: i32,
     ///""

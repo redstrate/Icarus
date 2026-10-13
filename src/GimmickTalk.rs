@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GimmickTalkSheet {
@@ -73,7 +73,7 @@ impl<'a> IntoIterator for &'a GimmickTalkSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GimmickTalkRow {
     ///""
-    pub Message: String,
+    pub Message: SeString,
     ///""
     pub Unknown1: u8,
     ///""

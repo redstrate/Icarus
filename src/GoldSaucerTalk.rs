@@ -5,7 +5,7 @@ use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition},
     excel::{Sheet, Field, Row},
-    Language,
+    Language, sestring::SeString,
 };
 #[derive(Debug, Clone)]
 pub struct GoldSaucerTalkSheet {
@@ -202,9 +202,9 @@ impl<'a> IntoIterator for &'a GoldSaucerTalkSheet {
 #[derive(Clone, Debug, PartialEq)]
 pub struct GoldSaucerTalkRow {
     ///""
-    pub Message: String,
+    pub Message: SeString,
     ///""
-    pub ChoicesText: [String; 10],
+    pub ChoicesText: [SeString; 10],
     ///"The next GoldSaucerTalk message."
     pub NextTalk: u16,
     ///""
