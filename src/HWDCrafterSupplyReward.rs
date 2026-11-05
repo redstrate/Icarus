@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,23 @@ pub struct HWDCrafterSupplyRewardSheet {
 impl HWDCrafterSupplyRewardSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 3usize] = [
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt16,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("HWDCrafterSupplyReward")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "HWDCrafterSupplyReward", language)?;
         Ok(Self { sheet })
     }
@@ -46,21 +57,9 @@ impl StructuredSheet for HWDCrafterSupplyRewardSheet {
     type Row = HWDCrafterSupplyRewardRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            ExpReward: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            ScriptRewardAmount: row
-                .columns[0]
-                .into_u16()
-                .copied()
-                .expect("Expected column 0 to be a uint16!"),
-            Points: row
-                .columns[2]
-                .into_u16()
-                .copied()
-                .expect("Expected column 2 to be a uint16!"),
+            ExpReward: row.columns[1].into_u32().copied()?,
+            ScriptRewardAmount: row.columns[0].into_u16().copied()?,
+            Points: row.columns[2].into_u16().copied()?,
         })
     }
 }
@@ -76,10 +75,7 @@ impl<'a> IntoIterator for &'a HWDCrafterSupplyRewardSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct HWDCrafterSupplyRewardRow {
-    ///""
     pub ExpReward: u32,
-    ///""
     pub ScriptRewardAmount: u16,
-    ///""
     pub Points: u16,
 }

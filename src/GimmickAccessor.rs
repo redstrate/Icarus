@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,31 @@ pub struct GimmickAccessorSheet {
 impl GimmickAccessorSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 11usize] = [
+        ColumnDataType::Int32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::PackedBool0,
+        ColumnDataType::PackedBool1,
+        ColumnDataType::PackedBool2,
+        ColumnDataType::PackedBool3,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("GimmickAccessor")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "GimmickAccessor", language)?;
         Ok(Self { sheet })
     }
@@ -42,61 +61,17 @@ impl StructuredSheet for GimmickAccessorSheet {
     type Row = GimmickAccessorRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Param1: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            Param2: row
-                .columns[2]
-                .into_u32()
-                .copied()
-                .expect("Expected column 2 to be a uint32!"),
-            Type: row
-                .columns[3]
-                .into_u32()
-                .copied()
-                .expect("Expected column 3 to be a uint32!"),
-            Unknown0: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            Unknown1: row
-                .columns[5]
-                .into_u32()
-                .copied()
-                .expect("Expected column 5 to be a uint32!"),
-            Unknown2: row
-                .columns[6]
-                .into_u32()
-                .copied()
-                .expect("Expected column 6 to be a uint32!"),
-            Param0: row
-                .columns[0]
-                .into_i32()
-                .copied()
-                .expect("Expected column 0 to be a int32!"),
-            Unknown6: row
-                .columns[7]
-                .into_bool()
-                .copied()
-                .expect("Expected column 7 to be a bool!"),
-            Unknown3: row
-                .columns[8]
-                .into_bool()
-                .copied()
-                .expect("Expected column 8 to be a bool!"),
-            Unknown4: row
-                .columns[9]
-                .into_bool()
-                .copied()
-                .expect("Expected column 9 to be a bool!"),
-            Unknown5: row
-                .columns[10]
-                .into_bool()
-                .copied()
-                .expect("Expected column 10 to be a bool!"),
+            Param1: row.columns[1].into_u32().copied()?,
+            Param2: row.columns[2].into_u32().copied()?,
+            Type: row.columns[3].into_u32().copied()?,
+            Unknown0: row.columns[4].into_u32().copied()?,
+            Unknown1: row.columns[5].into_u32().copied()?,
+            Unknown2: row.columns[6].into_u32().copied()?,
+            Param0: row.columns[0].into_i32().copied()?,
+            Unknown6: row.columns[7].into_bool().copied()?,
+            Unknown3: row.columns[8].into_bool().copied()?,
+            Unknown4: row.columns[9].into_bool().copied()?,
+            Unknown5: row.columns[10].into_bool().copied()?,
         })
     }
 }
@@ -112,26 +87,15 @@ impl<'a> IntoIterator for &'a GimmickAccessorSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct GimmickAccessorRow {
-    ///""
     pub Param1: u32,
-    ///""
     pub Param2: u32,
-    ///""
     pub Type: u32,
-    ///""
     pub Unknown0: u32,
-    ///""
     pub Unknown1: u32,
-    ///""
     pub Unknown2: u32,
-    ///""
     pub Param0: i32,
-    ///""
     pub Unknown6: bool,
-    ///""
     pub Unknown3: bool,
-    ///""
     pub Unknown4: bool,
-    ///""
     pub Unknown5: bool,
 }

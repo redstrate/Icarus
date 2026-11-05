@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,34 @@ pub struct EquipSlotCategorySheet {
 impl EquipSlotCategorySheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 14usize] = [
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+        ColumnDataType::Int8,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("EquipSlotCategory")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "EquipSlotCategory", language)?;
         Ok(Self { sheet })
     }
@@ -42,76 +64,20 @@ impl StructuredSheet for EquipSlotCategorySheet {
     type Row = EquipSlotCategoryRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            MainHand: row
-                .columns[0]
-                .into_i8()
-                .copied()
-                .expect("Expected column 0 to be a int8!"),
-            OffHand: row
-                .columns[1]
-                .into_i8()
-                .copied()
-                .expect("Expected column 1 to be a int8!"),
-            Head: row
-                .columns[2]
-                .into_i8()
-                .copied()
-                .expect("Expected column 2 to be a int8!"),
-            Body: row
-                .columns[3]
-                .into_i8()
-                .copied()
-                .expect("Expected column 3 to be a int8!"),
-            Gloves: row
-                .columns[4]
-                .into_i8()
-                .copied()
-                .expect("Expected column 4 to be a int8!"),
-            Waist: row
-                .columns[5]
-                .into_i8()
-                .copied()
-                .expect("Expected column 5 to be a int8!"),
-            Legs: row
-                .columns[6]
-                .into_i8()
-                .copied()
-                .expect("Expected column 6 to be a int8!"),
-            Feet: row
-                .columns[7]
-                .into_i8()
-                .copied()
-                .expect("Expected column 7 to be a int8!"),
-            Ears: row
-                .columns[8]
-                .into_i8()
-                .copied()
-                .expect("Expected column 8 to be a int8!"),
-            Neck: row
-                .columns[9]
-                .into_i8()
-                .copied()
-                .expect("Expected column 9 to be a int8!"),
-            Wrists: row
-                .columns[10]
-                .into_i8()
-                .copied()
-                .expect("Expected column 10 to be a int8!"),
-            FingerL: row
-                .columns[11]
-                .into_i8()
-                .copied()
-                .expect("Expected column 11 to be a int8!"),
-            FingerR: row
-                .columns[12]
-                .into_i8()
-                .copied()
-                .expect("Expected column 12 to be a int8!"),
-            SoulCrystal: row
-                .columns[13]
-                .into_i8()
-                .copied()
-                .expect("Expected column 13 to be a int8!"),
+            MainHand: row.columns[0].into_i8().copied()?,
+            OffHand: row.columns[1].into_i8().copied()?,
+            Head: row.columns[2].into_i8().copied()?,
+            Body: row.columns[3].into_i8().copied()?,
+            Gloves: row.columns[4].into_i8().copied()?,
+            Waist: row.columns[5].into_i8().copied()?,
+            Legs: row.columns[6].into_i8().copied()?,
+            Feet: row.columns[7].into_i8().copied()?,
+            Ears: row.columns[8].into_i8().copied()?,
+            Neck: row.columns[9].into_i8().copied()?,
+            Wrists: row.columns[10].into_i8().copied()?,
+            FingerL: row.columns[11].into_i8().copied()?,
+            FingerR: row.columns[12].into_i8().copied()?,
+            SoulCrystal: row.columns[13].into_i8().copied()?,
         })
     }
 }
@@ -127,32 +93,18 @@ impl<'a> IntoIterator for &'a EquipSlotCategorySheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct EquipSlotCategoryRow {
-    ///""
     pub MainHand: i8,
-    ///""
     pub OffHand: i8,
-    ///""
     pub Head: i8,
-    ///""
     pub Body: i8,
-    ///""
     pub Gloves: i8,
-    ///""
     pub Waist: i8,
-    ///""
     pub Legs: i8,
-    ///""
     pub Feet: i8,
-    ///""
     pub Ears: i8,
-    ///""
     pub Neck: i8,
-    ///""
     pub Wrists: i8,
-    ///""
     pub FingerL: i8,
-    ///""
     pub FingerR: i8,
-    ///""
     pub SoulCrystal: i8,
 }

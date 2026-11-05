@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,25 @@ pub struct FateModeSheet {
 impl FateModeSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 5usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("FateMode")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "FateMode", language)?;
         Ok(Self { sheet })
     }
@@ -42,31 +55,11 @@ impl StructuredSheet for FateModeSheet {
     type Row = FateModeRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            LogMessage: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            MotivationIcon: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            MotivationMapMarker: row
-                .columns[2]
-                .into_u32()
-                .copied()
-                .expect("Expected column 2 to be a uint32!"),
-            ObjectiveIcon: row
-                .columns[3]
-                .into_u32()
-                .copied()
-                .expect("Expected column 3 to be a uint32!"),
-            ObjectiveMapMarker: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
+            LogMessage: row.columns[0].into_u32().copied()?,
+            MotivationIcon: row.columns[1].into_u32().copied()?,
+            MotivationMapMarker: row.columns[2].into_u32().copied()?,
+            ObjectiveIcon: row.columns[3].into_u32().copied()?,
+            ObjectiveMapMarker: row.columns[4].into_u32().copied()?,
         })
     }
 }
@@ -82,14 +75,9 @@ impl<'a> IntoIterator for &'a FateModeSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct FateModeRow {
-    ///""
     pub LogMessage: u32,
-    ///""
     pub MotivationIcon: u32,
-    ///""
     pub MotivationMapMarker: u32,
-    ///""
     pub ObjectiveIcon: u32,
-    ///""
     pub ObjectiveMapMarker: u32,
 }

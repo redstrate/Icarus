@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,28 @@ pub struct UIColorSheet {
 impl UIColorSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 8usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("UIColor")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "UIColor", language)?;
         Ok(Self { sheet })
     }
@@ -42,46 +58,14 @@ impl StructuredSheet for UIColorSheet {
     type Row = UIColorRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Dark: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            Light: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            ClassicFF: row
-                .columns[2]
-                .into_u32()
-                .copied()
-                .expect("Expected column 2 to be a uint32!"),
-            ClearBlue: row
-                .columns[3]
-                .into_u32()
-                .copied()
-                .expect("Expected column 3 to be a uint32!"),
-            ClearWhite: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            ClearGreen: row
-                .columns[5]
-                .into_u32()
-                .copied()
-                .expect("Expected column 5 to be a uint32!"),
-            ClearGrey: row
-                .columns[6]
-                .into_u32()
-                .copied()
-                .expect("Expected column 6 to be a uint32!"),
-            ClearPink: row
-                .columns[7]
-                .into_u32()
-                .copied()
-                .expect("Expected column 7 to be a uint32!"),
+            Dark: row.columns[0].into_u32().copied()?,
+            Light: row.columns[1].into_u32().copied()?,
+            ClassicFF: row.columns[2].into_u32().copied()?,
+            ClearBlue: row.columns[3].into_u32().copied()?,
+            ClearWhite: row.columns[4].into_u32().copied()?,
+            ClearGreen: row.columns[5].into_u32().copied()?,
+            ClearGrey: row.columns[6].into_u32().copied()?,
+            ClearPink: row.columns[7].into_u32().copied()?,
         })
     }
 }
@@ -97,20 +81,12 @@ impl<'a> IntoIterator for &'a UIColorSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct UIColorRow {
-    ///""
     pub Dark: u32,
-    ///""
     pub Light: u32,
-    ///""
     pub ClassicFF: u32,
-    ///""
     pub ClearBlue: u32,
-    ///""
     pub ClearWhite: u32,
-    ///""
     pub ClearGreen: u32,
-    ///""
     pub ClearGrey: u32,
-    ///""
     pub ClearPink: u32,
 }

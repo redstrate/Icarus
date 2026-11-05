@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,35 @@ pub struct MJIVillageDevelopmentSheet {
 impl MJIVillageDevelopmentSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 15usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("MJIVillageDevelopment")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "MJIVillageDevelopment", language)?;
         Ok(Self { sheet })
     }
@@ -46,81 +69,21 @@ impl StructuredSheet for MJIVillageDevelopmentSheet {
     type Row = MJIVillageDevelopmentRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            ENPC: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            Unknown0: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            Unknown1: row
-                .columns[6]
-                .into_u32()
-                .copied()
-                .expect("Expected column 6 to be a uint32!"),
-            Unknown2: row
-                .columns[8]
-                .into_u32()
-                .copied()
-                .expect("Expected column 8 to be a uint32!"),
-            Unknown3: row
-                .columns[10]
-                .into_u32()
-                .copied()
-                .expect("Expected column 10 to be a uint32!"),
-            Unknown4: row
-                .columns[12]
-                .into_u32()
-                .copied()
-                .expect("Expected column 12 to be a uint32!"),
-            Behavior0: row
-                .columns[9]
-                .into_u16()
-                .copied()
-                .expect("Expected column 9 to be a uint16!"),
-            Behavior1: row
-                .columns[11]
-                .into_u16()
-                .copied()
-                .expect("Expected column 11 to be a uint16!"),
-            Unknown5: row
-                .columns[1]
-                .into_u8()
-                .copied()
-                .expect("Expected column 1 to be a uint8!"),
-            Unknown6: row
-                .columns[2]
-                .into_u8()
-                .copied()
-                .expect("Expected column 2 to be a uint8!"),
-            Unknown7: row
-                .columns[3]
-                .into_u8()
-                .copied()
-                .expect("Expected column 3 to be a uint8!"),
-            Unknown8: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            Unknown9: row
-                .columns[7]
-                .into_u8()
-                .copied()
-                .expect("Expected column 7 to be a uint8!"),
-            Unknown10: row
-                .columns[13]
-                .into_u8()
-                .copied()
-                .expect("Expected column 13 to be a uint8!"),
-            Unknown11: row
-                .columns[14]
-                .into_u8()
-                .copied()
-                .expect("Expected column 14 to be a uint8!"),
+            ENPC: row.columns[0].into_u32().copied()?,
+            Unknown0: row.columns[4].into_u32().copied()?,
+            Unknown1: row.columns[6].into_u32().copied()?,
+            Unknown2: row.columns[8].into_u32().copied()?,
+            Unknown3: row.columns[10].into_u32().copied()?,
+            Unknown4: row.columns[12].into_u32().copied()?,
+            Behavior0: row.columns[9].into_u16().copied()?,
+            Behavior1: row.columns[11].into_u16().copied()?,
+            Unknown5: row.columns[1].into_u8().copied()?,
+            Unknown6: row.columns[2].into_u8().copied()?,
+            Unknown7: row.columns[3].into_u8().copied()?,
+            Unknown8: row.columns[5].into_u8().copied()?,
+            Unknown9: row.columns[7].into_u8().copied()?,
+            Unknown10: row.columns[13].into_u8().copied()?,
+            Unknown11: row.columns[14].into_u8().copied()?,
         })
     }
 }
@@ -136,34 +99,19 @@ impl<'a> IntoIterator for &'a MJIVillageDevelopmentSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct MJIVillageDevelopmentRow {
-    ///""
     pub ENPC: u32,
-    ///""
     pub Unknown0: u32,
-    ///""
     pub Unknown1: u32,
-    ///""
     pub Unknown2: u32,
-    ///""
     pub Unknown3: u32,
-    ///""
     pub Unknown4: u32,
-    ///""
     pub Behavior0: u16,
-    ///""
     pub Behavior1: u16,
-    ///""
     pub Unknown5: u8,
-    ///""
     pub Unknown6: u8,
-    ///""
     pub Unknown7: u8,
-    ///""
     pub Unknown8: u8,
-    ///""
     pub Unknown9: u8,
-    ///""
     pub Unknown10: u8,
-    ///""
     pub Unknown11: u8,
 }

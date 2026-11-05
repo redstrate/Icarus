@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,31 @@ pub struct GroupPoseStampSheet {
 impl GroupPoseStampSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 11usize] = [
+        ColumnDataType::Int32,
+        ColumnDataType::Int32,
+        ColumnDataType::Int32,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::Int32,
+        ColumnDataType::PackedBool0,
+        ColumnDataType::PackedBool1,
+        ColumnDataType::PackedBool2,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("GroupPoseStamp")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "GroupPoseStamp", language)?;
         Ok(Self { sheet })
     }
@@ -42,61 +61,17 @@ impl StructuredSheet for GroupPoseStampSheet {
     type Row = GroupPoseStampRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Name: row
-                .columns[10]
-                .into_string()
-                .cloned()
-                .expect("Expected column 10 to be a string!"),
-            UnlockCriteria: row
-                .columns[5]
-                .into_u32()
-                .copied()
-                .expect("Expected column 5 to be a uint32!"),
-            StampIcon: row
-                .columns[0]
-                .into_i32()
-                .copied()
-                .expect("Expected column 0 to be a int32!"),
-            Unknown1: row
-                .columns[1]
-                .into_i32()
-                .copied()
-                .expect("Expected column 1 to be a int32!"),
-            Category: row
-                .columns[2]
-                .into_i32()
-                .copied()
-                .expect("Expected column 2 to be a int32!"),
-            Festival: row
-                .columns[6]
-                .into_i32()
-                .copied()
-                .expect("Expected column 6 to be a int32!"),
-            SortKey: row
-                .columns[3]
-                .into_u16()
-                .copied()
-                .expect("Expected column 3 to be a uint16!"),
-            UnlockType: row
-                .columns[4]
-                .into_u8()
-                .copied()
-                .expect("Expected column 4 to be a uint8!"),
-            Unknown5: row
-                .columns[7]
-                .into_bool()
-                .copied()
-                .expect("Expected column 7 to be a bool!"),
-            Unknown6: row
-                .columns[8]
-                .into_bool()
-                .copied()
-                .expect("Expected column 8 to be a bool!"),
-            Unknown7: row
-                .columns[9]
-                .into_bool()
-                .copied()
-                .expect("Expected column 9 to be a bool!"),
+            Name: row.columns[10].into_string().cloned()?,
+            UnlockCriteria: row.columns[5].into_u32().copied()?,
+            StampIcon: row.columns[0].into_i32().copied()?,
+            Unknown1: row.columns[1].into_i32().copied()?,
+            Category: row.columns[2].into_i32().copied()?,
+            Festival: row.columns[6].into_i32().copied()?,
+            SortKey: row.columns[3].into_u16().copied()?,
+            UnlockType: row.columns[4].into_u8().copied()?,
+            Unknown5: row.columns[7].into_bool().copied()?,
+            Unknown6: row.columns[8].into_bool().copied()?,
+            Unknown7: row.columns[9].into_bool().copied()?,
         })
     }
 }
@@ -112,26 +87,16 @@ impl<'a> IntoIterator for &'a GroupPoseStampSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct GroupPoseStampRow {
-    ///""
     pub Name: SeString,
-    ///""
     pub UnlockCriteria: u32,
-    ///""
     pub StampIcon: i32,
-    ///""
     pub Unknown1: i32,
-    ///""
     pub Category: i32,
-    ///""
     pub Festival: i32,
-    ///""
     pub SortKey: u16,
     ///"1 = Quest\n /// 2 = UnlockLink\n /// 3 = InstanceContent unlocked\n /// 4 = InstanceContent completed\n /// 5 = Emote unlocked\n /// 6 = Companion unlocked\n /// 7 = Mount unlocked\n /// 8 = Ornament unlocked\n /// 9 = FramersKit unlocked\n /// 10 = Always available\n /// "
     pub UnlockType: u8,
-    ///""
     pub Unknown5: bool,
-    ///""
     pub Unknown6: bool,
-    ///""
     pub Unknown7: bool,
 }

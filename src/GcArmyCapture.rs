@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,28 @@ pub struct GcArmyCaptureSheet {
 impl GcArmyCaptureSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 8usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+        ColumnDataType::Int32,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("GcArmyCapture")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "GcArmyCapture", language)?;
         Ok(Self { sheet })
     }
@@ -42,46 +58,14 @@ impl StructuredSheet for GcArmyCaptureSheet {
     type Row = GcArmyCaptureRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Content: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            Unknown1: row
-                .columns[5]
-                .into_i32()
-                .copied()
-                .expect("Expected column 5 to be a int32!"),
-            ItemLevelRequired: row
-                .columns[3]
-                .into_u16()
-                .copied()
-                .expect("Expected column 3 to be a uint16!"),
-            ItemLevelSync: row
-                .columns[4]
-                .into_u16()
-                .copied()
-                .expect("Expected column 4 to be a uint16!"),
-            RequiredSeals: row
-                .columns[6]
-                .into_u16()
-                .copied()
-                .expect("Expected column 6 to be a uint16!"),
-            RewardExperience: row
-                .columns[7]
-                .into_u16()
-                .copied()
-                .expect("Expected column 7 to be a uint16!"),
-            ClassJobLevelRequired: row
-                .columns[1]
-                .into_u8()
-                .copied()
-                .expect("Expected column 1 to be a uint8!"),
-            ClassJobLevelSync: row
-                .columns[2]
-                .into_u8()
-                .copied()
-                .expect("Expected column 2 to be a uint8!"),
+            Content: row.columns[0].into_u32().copied()?,
+            Unknown1: row.columns[5].into_i32().copied()?,
+            ItemLevelRequired: row.columns[3].into_u16().copied()?,
+            ItemLevelSync: row.columns[4].into_u16().copied()?,
+            RequiredSeals: row.columns[6].into_u16().copied()?,
+            RewardExperience: row.columns[7].into_u16().copied()?,
+            ClassJobLevelRequired: row.columns[1].into_u8().copied()?,
+            ClassJobLevelSync: row.columns[2].into_u8().copied()?,
         })
     }
 }
@@ -97,20 +81,12 @@ impl<'a> IntoIterator for &'a GcArmyCaptureSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct GcArmyCaptureRow {
-    ///""
     pub Content: u32,
-    ///""
     pub Unknown1: i32,
-    ///""
     pub ItemLevelRequired: u16,
-    ///""
     pub ItemLevelSync: u16,
-    ///""
     pub RequiredSeals: u16,
-    ///""
     pub RewardExperience: u16,
-    ///""
     pub ClassJobLevelRequired: u8,
-    ///""
     pub ClassJobLevelSync: u8,
 }

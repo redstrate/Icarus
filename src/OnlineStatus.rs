@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,27 @@ pub struct OnlineStatusSheet {
 impl OnlineStatusSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 7usize] = [
+        ColumnDataType::PackedBool0,
+        ColumnDataType::PackedBool1,
+        ColumnDataType::PackedBool2,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::Int32,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("OnlineStatus")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "OnlineStatus", language)?;
         Ok(Self { sheet })
     }
@@ -42,41 +57,13 @@ impl StructuredSheet for OnlineStatusSheet {
     type Row = OnlineStatusRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Name: row
-                .columns[6]
-                .into_string()
-                .cloned()
-                .expect("Expected column 6 to be a string!"),
-            Icon: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            TextIcon: row
-                .columns[5]
-                .into_i32()
-                .copied()
-                .expect("Expected column 5 to be a int32!"),
-            Priority: row
-                .columns[3]
-                .into_u8()
-                .copied()
-                .expect("Expected column 3 to be a uint8!"),
-            Unknown1: row
-                .columns[0]
-                .into_bool()
-                .copied()
-                .expect("Expected column 0 to be a bool!"),
-            List: row
-                .columns[1]
-                .into_bool()
-                .copied()
-                .expect("Expected column 1 to be a bool!"),
-            Unknown2: row
-                .columns[2]
-                .into_bool()
-                .copied()
-                .expect("Expected column 2 to be a bool!"),
+            Name: row.columns[6].into_string().cloned()?,
+            Icon: row.columns[4].into_u32().copied()?,
+            TextIcon: row.columns[5].into_i32().copied()?,
+            Priority: row.columns[3].into_u8().copied()?,
+            Unknown1: row.columns[0].into_bool().copied()?,
+            List: row.columns[1].into_bool().copied()?,
+            Unknown2: row.columns[2].into_bool().copied()?,
         })
     }
 }
@@ -92,18 +79,11 @@ impl<'a> IntoIterator for &'a OnlineStatusSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct OnlineStatusRow {
-    ///""
     pub Name: SeString,
-    ///""
     pub Icon: u32,
-    ///""
     pub TextIcon: i32,
-    ///""
     pub Priority: u8,
-    ///""
     pub Unknown1: bool,
-    ///""
     pub List: bool,
-    ///""
     pub Unknown2: bool,
 }

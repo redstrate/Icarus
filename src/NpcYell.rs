@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,35 @@ pub struct NpcYellSheet {
 impl NpcYellSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 15usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::PackedBool0,
+        ColumnDataType::PackedBool1,
+        ColumnDataType::PackedBool2,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::Float32,
+        ColumnDataType::Float32,
+        ColumnDataType::PackedBool3,
+        ColumnDataType::PackedBool4,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::String,
+        ColumnDataType::UInt16,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("NpcYell")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "NpcYell", language)?;
         Ok(Self { sheet })
     }
@@ -42,81 +65,21 @@ impl StructuredSheet for NpcYellSheet {
     type Row = NpcYellRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Text: row
-                .columns[13]
-                .into_string()
-                .cloned()
-                .expect("Expected column 13 to be a string!"),
-            Unknown6: row
-                .columns[7]
-                .into_f32()
-                .copied()
-                .expect("Expected column 7 to be a float32!"),
-            BalloonTime: row
-                .columns[8]
-                .into_f32()
-                .copied()
-                .expect("Expected column 8 to be a float32!"),
-            Name: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            Unknown7: row
-                .columns[6]
-                .into_u32()
-                .copied()
-                .expect("Expected column 6 to be a uint32!"),
-            Unknown8: row
-                .columns[14]
-                .into_u16()
-                .copied()
-                .expect("Expected column 14 to be a uint16!"),
-            OutputType: row
-                .columns[4]
-                .into_u8()
-                .copied()
-                .expect("Expected column 4 to be a uint8!"),
-            Unknown_70: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            Unknown1: row
-                .columns[11]
-                .into_u8()
-                .copied()
-                .expect("Expected column 11 to be a uint8!"),
-            Unknown2: row
-                .columns[12]
-                .into_u8()
-                .copied()
-                .expect("Expected column 12 to be a uint8!"),
-            Unknown3: row
-                .columns[1]
-                .into_bool()
-                .copied()
-                .expect("Expected column 1 to be a bool!"),
-            Unknown4: row
-                .columns[2]
-                .into_bool()
-                .copied()
-                .expect("Expected column 2 to be a bool!"),
-            Unknown5: row
-                .columns[3]
-                .into_bool()
-                .copied()
-                .expect("Expected column 3 to be a bool!"),
-            IsBalloonSlow: row
-                .columns[9]
-                .into_bool()
-                .copied()
-                .expect("Expected column 9 to be a bool!"),
-            BattleTalkTime: row
-                .columns[10]
-                .into_bool()
-                .copied()
-                .expect("Expected column 10 to be a bool!"),
+            Text: row.columns[13].into_string().cloned()?,
+            Unknown6: row.columns[7].into_f32().copied()?,
+            BalloonTime: row.columns[8].into_f32().copied()?,
+            Name: row.columns[0].into_u32().copied()?,
+            Unknown7: row.columns[6].into_u32().copied()?,
+            Unknown8: row.columns[14].into_u16().copied()?,
+            OutputType: row.columns[4].into_u8().copied()?,
+            Unknown_70: row.columns[5].into_u8().copied()?,
+            Unknown1: row.columns[11].into_u8().copied()?,
+            Unknown2: row.columns[12].into_u8().copied()?,
+            Unknown3: row.columns[1].into_bool().copied()?,
+            Unknown4: row.columns[2].into_bool().copied()?,
+            Unknown5: row.columns[3].into_bool().copied()?,
+            IsBalloonSlow: row.columns[9].into_bool().copied()?,
+            BattleTalkTime: row.columns[10].into_bool().copied()?,
         })
     }
 }
@@ -132,34 +95,19 @@ impl<'a> IntoIterator for &'a NpcYellSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct NpcYellRow {
-    ///""
     pub Text: SeString,
-    ///""
     pub Unknown6: f32,
-    ///""
     pub BalloonTime: f32,
-    ///""
     pub Name: u32,
-    ///""
     pub Unknown7: u32,
-    ///""
     pub Unknown8: u16,
-    ///""
     pub OutputType: u8,
-    ///""
     pub Unknown_70: u8,
-    ///""
     pub Unknown1: u8,
-    ///""
     pub Unknown2: u8,
-    ///""
     pub Unknown3: bool,
-    ///""
     pub Unknown4: bool,
-    ///""
     pub Unknown5: bool,
-    ///""
     pub IsBalloonSlow: bool,
-    ///""
     pub BattleTalkTime: bool,
 }

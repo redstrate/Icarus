@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,22 @@ pub struct ContentRouletteOpenRuleSheet {
 impl ContentRouletteOpenRuleSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 2usize] = [
+        ColumnDataType::PackedBool0,
+        ColumnDataType::UInt32,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("ContentRouletteOpenRule")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver
             .read_excel_sheet(&exh, "ContentRouletteOpenRule", language)?;
         Ok(Self { sheet })
@@ -47,16 +57,8 @@ impl StructuredSheet for ContentRouletteOpenRuleSheet {
     type Row = ContentRouletteOpenRuleRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Type: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            HasDutyRequirements: row
-                .columns[0]
-                .into_bool()
-                .copied()
-                .expect("Expected column 0 to be a bool!"),
+            Type: row.columns[1].into_u32().copied()?,
+            HasDutyRequirements: row.columns[0].into_bool().copied()?,
         })
     }
 }
@@ -72,8 +74,6 @@ impl<'a> IntoIterator for &'a ContentRouletteOpenRuleSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct ContentRouletteOpenRuleRow {
-    ///""
     pub Type: u32,
-    ///""
     pub HasDutyRequirements: bool,
 }

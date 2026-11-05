@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,28 @@ pub struct DeepDungeonLayerSheet {
 impl DeepDungeonLayerSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 8usize] = [
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::PackedBool0,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("DeepDungeonLayer")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "DeepDungeonLayer", language)?;
         Ok(Self { sheet })
     }
@@ -42,46 +58,14 @@ impl StructuredSheet for DeepDungeonLayerSheet {
     type Row = DeepDungeonLayerRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            RoomA: row
-                .columns[2]
-                .into_u16()
-                .copied()
-                .expect("Expected column 2 to be a uint16!"),
-            RoomB: row
-                .columns[3]
-                .into_u16()
-                .copied()
-                .expect("Expected column 3 to be a uint16!"),
-            RoomC: row
-                .columns[4]
-                .into_u16()
-                .copied()
-                .expect("Expected column 4 to be a uint16!"),
-            DeepDungeon: row
-                .columns[0]
-                .into_u8()
-                .copied()
-                .expect("Expected column 0 to be a uint8!"),
-            FloorSet: row
-                .columns[1]
-                .into_u8()
-                .copied()
-                .expect("Expected column 1 to be a uint8!"),
-            WepMinLv: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            ArmourMinLv: row
-                .columns[6]
-                .into_u8()
-                .copied()
-                .expect("Expected column 6 to be a uint8!"),
-            Unknown0: row
-                .columns[7]
-                .into_bool()
-                .copied()
-                .expect("Expected column 7 to be a bool!"),
+            RoomA: row.columns[2].into_u16().copied()?,
+            RoomB: row.columns[3].into_u16().copied()?,
+            RoomC: row.columns[4].into_u16().copied()?,
+            DeepDungeon: row.columns[0].into_u8().copied()?,
+            FloorSet: row.columns[1].into_u8().copied()?,
+            WepMinLv: row.columns[5].into_u8().copied()?,
+            ArmourMinLv: row.columns[6].into_u8().copied()?,
+            Unknown0: row.columns[7].into_bool().copied()?,
         })
     }
 }
@@ -97,20 +81,12 @@ impl<'a> IntoIterator for &'a DeepDungeonLayerSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct DeepDungeonLayerRow {
-    ///""
     pub RoomA: u16,
-    ///""
     pub RoomB: u16,
-    ///""
     pub RoomC: u16,
-    ///""
     pub DeepDungeon: u8,
-    ///""
     pub FloorSet: u8,
-    ///""
     pub WepMinLv: u8,
-    ///""
     pub ArmourMinLv: u8,
-    ///""
     pub Unknown0: bool,
 }

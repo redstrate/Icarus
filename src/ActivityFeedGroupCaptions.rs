@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,24 @@ pub struct ActivityFeedGroupCaptionsSheet {
 impl ActivityFeedGroupCaptionsSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 4usize] = [
+        ColumnDataType::String,
+        ColumnDataType::String,
+        ColumnDataType::String,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("ActivityFeedGroupCaptions")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver
             .read_excel_sheet(&exh, "ActivityFeedGroupCaptions", language)?;
         Ok(Self { sheet })
@@ -47,26 +59,10 @@ impl StructuredSheet for ActivityFeedGroupCaptionsSheet {
     type Row = ActivityFeedGroupCaptionsRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            JA: row
-                .columns[0]
-                .into_string()
-                .cloned()
-                .expect("Expected column 0 to be a string!"),
-            EN: row
-                .columns[1]
-                .into_string()
-                .cloned()
-                .expect("Expected column 1 to be a string!"),
-            DE: row
-                .columns[2]
-                .into_string()
-                .cloned()
-                .expect("Expected column 2 to be a string!"),
-            FR: row
-                .columns[3]
-                .into_string()
-                .cloned()
-                .expect("Expected column 3 to be a string!"),
+            JA: row.columns[0].into_string().cloned()?,
+            EN: row.columns[1].into_string().cloned()?,
+            DE: row.columns[2].into_string().cloned()?,
+            FR: row.columns[3].into_string().cloned()?,
         })
     }
 }
@@ -82,12 +78,8 @@ impl<'a> IntoIterator for &'a ActivityFeedGroupCaptionsSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct ActivityFeedGroupCaptionsRow {
-    ///""
     pub JA: SeString,
-    ///""
     pub EN: SeString,
-    ///""
     pub DE: SeString,
-    ///""
     pub FR: SeString,
 }

@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,44 @@ pub struct QuestSubCommandSheet {
 impl QuestSubCommandSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 24usize] = [
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("QuestSubCommand")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "QuestSubCommand", language)?;
         Ok(Self { sheet })
     }
@@ -42,126 +74,30 @@ impl StructuredSheet for QuestSubCommandSheet {
     type Row = QuestSubCommandRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Unknown0: row
-                .columns[16]
-                .into_u32()
-                .copied()
-                .expect("Expected column 16 to be a uint32!"),
-            Unknown1: row
-                .columns[17]
-                .into_u32()
-                .copied()
-                .expect("Expected column 17 to be a uint32!"),
-            Unknown2: row
-                .columns[18]
-                .into_u32()
-                .copied()
-                .expect("Expected column 18 to be a uint32!"),
-            Unknown3: row
-                .columns[19]
-                .into_u32()
-                .copied()
-                .expect("Expected column 19 to be a uint32!"),
-            Unknown4: row
-                .columns[20]
-                .into_u32()
-                .copied()
-                .expect("Expected column 20 to be a uint32!"),
-            Unknown5: row
-                .columns[21]
-                .into_u32()
-                .copied()
-                .expect("Expected column 21 to be a uint32!"),
-            Unknown6: row
-                .columns[22]
-                .into_u32()
-                .copied()
-                .expect("Expected column 22 to be a uint32!"),
-            Unknown7: row
-                .columns[23]
-                .into_u32()
-                .copied()
-                .expect("Expected column 23 to be a uint32!"),
-            Unknown8: row
-                .columns[0]
-                .into_u8()
-                .copied()
-                .expect("Expected column 0 to be a uint8!"),
-            Unknown9: row
-                .columns[1]
-                .into_u8()
-                .copied()
-                .expect("Expected column 1 to be a uint8!"),
-            Unknown10: row
-                .columns[2]
-                .into_u8()
-                .copied()
-                .expect("Expected column 2 to be a uint8!"),
-            Unknown11: row
-                .columns[3]
-                .into_u8()
-                .copied()
-                .expect("Expected column 3 to be a uint8!"),
-            Unknown12: row
-                .columns[4]
-                .into_u8()
-                .copied()
-                .expect("Expected column 4 to be a uint8!"),
-            Unknown13: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            Unknown14: row
-                .columns[6]
-                .into_u8()
-                .copied()
-                .expect("Expected column 6 to be a uint8!"),
-            Unknown15: row
-                .columns[7]
-                .into_u8()
-                .copied()
-                .expect("Expected column 7 to be a uint8!"),
-            Unknown16: row
-                .columns[8]
-                .into_u8()
-                .copied()
-                .expect("Expected column 8 to be a uint8!"),
-            Unknown17: row
-                .columns[9]
-                .into_u8()
-                .copied()
-                .expect("Expected column 9 to be a uint8!"),
-            Unknown18: row
-                .columns[10]
-                .into_u8()
-                .copied()
-                .expect("Expected column 10 to be a uint8!"),
-            Unknown19: row
-                .columns[11]
-                .into_u8()
-                .copied()
-                .expect("Expected column 11 to be a uint8!"),
-            Unknown20: row
-                .columns[12]
-                .into_u8()
-                .copied()
-                .expect("Expected column 12 to be a uint8!"),
-            Unknown21: row
-                .columns[13]
-                .into_u8()
-                .copied()
-                .expect("Expected column 13 to be a uint8!"),
-            Unknown22: row
-                .columns[14]
-                .into_u8()
-                .copied()
-                .expect("Expected column 14 to be a uint8!"),
-            Unknown23: row
-                .columns[15]
-                .into_u8()
-                .copied()
-                .expect("Expected column 15 to be a uint8!"),
+            Unknown0: row.columns[16].into_u32().copied()?,
+            Unknown1: row.columns[17].into_u32().copied()?,
+            Unknown2: row.columns[18].into_u32().copied()?,
+            Unknown3: row.columns[19].into_u32().copied()?,
+            Unknown4: row.columns[20].into_u32().copied()?,
+            Unknown5: row.columns[21].into_u32().copied()?,
+            Unknown6: row.columns[22].into_u32().copied()?,
+            Unknown7: row.columns[23].into_u32().copied()?,
+            Unknown8: row.columns[0].into_u8().copied()?,
+            Unknown9: row.columns[1].into_u8().copied()?,
+            Unknown10: row.columns[2].into_u8().copied()?,
+            Unknown11: row.columns[3].into_u8().copied()?,
+            Unknown12: row.columns[4].into_u8().copied()?,
+            Unknown13: row.columns[5].into_u8().copied()?,
+            Unknown14: row.columns[6].into_u8().copied()?,
+            Unknown15: row.columns[7].into_u8().copied()?,
+            Unknown16: row.columns[8].into_u8().copied()?,
+            Unknown17: row.columns[9].into_u8().copied()?,
+            Unknown18: row.columns[10].into_u8().copied()?,
+            Unknown19: row.columns[11].into_u8().copied()?,
+            Unknown20: row.columns[12].into_u8().copied()?,
+            Unknown21: row.columns[13].into_u8().copied()?,
+            Unknown22: row.columns[14].into_u8().copied()?,
+            Unknown23: row.columns[15].into_u8().copied()?,
         })
     }
 }
@@ -177,52 +113,28 @@ impl<'a> IntoIterator for &'a QuestSubCommandSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct QuestSubCommandRow {
-    ///""
     pub Unknown0: u32,
-    ///""
     pub Unknown1: u32,
-    ///""
     pub Unknown2: u32,
-    ///""
     pub Unknown3: u32,
-    ///""
     pub Unknown4: u32,
-    ///""
     pub Unknown5: u32,
-    ///""
     pub Unknown6: u32,
-    ///""
     pub Unknown7: u32,
-    ///""
     pub Unknown8: u8,
-    ///""
     pub Unknown9: u8,
-    ///""
     pub Unknown10: u8,
-    ///""
     pub Unknown11: u8,
-    ///""
     pub Unknown12: u8,
-    ///""
     pub Unknown13: u8,
-    ///""
     pub Unknown14: u8,
-    ///""
     pub Unknown15: u8,
-    ///""
     pub Unknown16: u8,
-    ///""
     pub Unknown17: u8,
-    ///""
     pub Unknown18: u8,
-    ///""
     pub Unknown19: u8,
-    ///""
     pub Unknown20: u8,
-    ///""
     pub Unknown21: u8,
-    ///""
     pub Unknown22: u8,
-    ///""
     pub Unknown23: u8,
 }

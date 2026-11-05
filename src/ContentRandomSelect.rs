@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,19 @@ pub struct ContentRandomSelectSheet {
 impl ContentRandomSelectSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 1usize] = [ColumnDataType::UInt16];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("ContentRandomSelect")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "ContentRandomSelect", language)?;
         Ok(Self { sheet })
     }
@@ -42,11 +49,7 @@ impl StructuredSheet for ContentRandomSelectSheet {
     type Row = ContentRandomSelectRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Name: row
-                .columns[0]
-                .into_u16()
-                .copied()
-                .expect("Expected column 0 to be a uint16!"),
+            Name: row.columns[0].into_u16().copied()?,
         })
     }
 }
@@ -62,6 +65,5 @@ impl<'a> IntoIterator for &'a ContentRandomSelectSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct ContentRandomSelectRow {
-    ///""
     pub Name: u16,
 }

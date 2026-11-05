@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,31 @@ pub struct RecipeLevelTableSheet {
 impl RecipeLevelTableSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 11usize] = [
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt16,
+        ColumnDataType::UInt16,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("RecipeLevelTable")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "RecipeLevelTable", language)?;
         Ok(Self { sheet })
     }
@@ -42,61 +61,17 @@ impl StructuredSheet for RecipeLevelTableSheet {
     type Row = RecipeLevelTableRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Quality: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            SuggestedCraftsmanship: row
-                .columns[2]
-                .into_u16()
-                .copied()
-                .expect("Expected column 2 to be a uint16!"),
-            Difficulty: row
-                .columns[3]
-                .into_u16()
-                .copied()
-                .expect("Expected column 3 to be a uint16!"),
-            Durability: row
-                .columns[9]
-                .into_u16()
-                .copied()
-                .expect("Expected column 9 to be a uint16!"),
-            ConditionsFlag: row
-                .columns[10]
-                .into_u16()
-                .copied()
-                .expect("Expected column 10 to be a uint16!"),
-            ClassJobLevel: row
-                .columns[0]
-                .into_u8()
-                .copied()
-                .expect("Expected column 0 to be a uint8!"),
-            Stars: row
-                .columns[1]
-                .into_u8()
-                .copied()
-                .expect("Expected column 1 to be a uint8!"),
-            ProgressDivider: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            QualityDivider: row
-                .columns[6]
-                .into_u8()
-                .copied()
-                .expect("Expected column 6 to be a uint8!"),
-            ProgressModifier: row
-                .columns[7]
-                .into_u8()
-                .copied()
-                .expect("Expected column 7 to be a uint8!"),
-            QualityModifier: row
-                .columns[8]
-                .into_u8()
-                .copied()
-                .expect("Expected column 8 to be a uint8!"),
+            Quality: row.columns[4].into_u32().copied()?,
+            SuggestedCraftsmanship: row.columns[2].into_u16().copied()?,
+            Difficulty: row.columns[3].into_u16().copied()?,
+            Durability: row.columns[9].into_u16().copied()?,
+            ConditionsFlag: row.columns[10].into_u16().copied()?,
+            ClassJobLevel: row.columns[0].into_u8().copied()?,
+            Stars: row.columns[1].into_u8().copied()?,
+            ProgressDivider: row.columns[5].into_u8().copied()?,
+            QualityDivider: row.columns[6].into_u8().copied()?,
+            ProgressModifier: row.columns[7].into_u8().copied()?,
+            QualityModifier: row.columns[8].into_u8().copied()?,
         })
     }
 }
@@ -112,26 +87,15 @@ impl<'a> IntoIterator for &'a RecipeLevelTableSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct RecipeLevelTableRow {
-    ///""
     pub Quality: u32,
-    ///""
     pub SuggestedCraftsmanship: u16,
-    ///""
     pub Difficulty: u16,
-    ///""
     pub Durability: u16,
-    ///""
     pub ConditionsFlag: u16,
-    ///""
     pub ClassJobLevel: u8,
-    ///""
     pub Stars: u8,
-    ///""
     pub ProgressDivider: u8,
-    ///""
     pub QualityDivider: u8,
-    ///""
     pub ProgressModifier: u8,
-    ///""
     pub QualityModifier: u8,
 }

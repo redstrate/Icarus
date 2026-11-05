@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,6 +14,11 @@ pub struct DeepDungeon4GimmickEffectTransientSheet {
 impl DeepDungeon4GimmickEffectTransientSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 2usize] = [
+        ColumnDataType::String,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
@@ -21,6 +26,11 @@ impl DeepDungeon4GimmickEffectTransientSheet {
     ) -> Result<Self, Error> {
         let exh = resolver
             .read_excel_sheet_header("DeepDungeon4GimmickEffectTransient")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver
             .read_excel_sheet(&exh, "DeepDungeon4GimmickEffectTransient", language)?;
         Ok(Self { sheet })
@@ -48,16 +58,8 @@ impl StructuredSheet for DeepDungeon4GimmickEffectTransientSheet {
     type Row = DeepDungeon4GimmickEffectTransientRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Name: row
-                .columns[0]
-                .into_string()
-                .cloned()
-                .expect("Expected column 0 to be a string!"),
-            Description: row
-                .columns[1]
-                .into_string()
-                .cloned()
-                .expect("Expected column 1 to be a string!"),
+            Name: row.columns[0].into_string().cloned()?,
+            Description: row.columns[1].into_string().cloned()?,
         })
     }
 }
@@ -75,8 +77,6 @@ impl<'a> IntoIterator for &'a DeepDungeon4GimmickEffectTransientSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct DeepDungeon4GimmickEffectTransientRow {
-    ///""
     pub Name: SeString,
-    ///""
     pub Description: SeString,
 }

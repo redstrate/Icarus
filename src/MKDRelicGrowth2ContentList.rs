@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,24 @@ pub struct MKDRelicGrowth2ContentListSheet {
 impl MKDRelicGrowth2ContentListSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 4usize] = [
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("MKDRelicGrowth2ContentList")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver
             .read_excel_sheet(&exh, "MKDRelicGrowth2ContentList", language)?;
         Ok(Self { sheet })
@@ -47,26 +59,10 @@ impl StructuredSheet for MKDRelicGrowth2ContentListSheet {
     type Row = MKDRelicGrowth2ContentListRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Description: row
-                .columns[3]
-                .into_string()
-                .cloned()
-                .expect("Expected column 3 to be a string!"),
-            Content: row
-                .columns[1]
-                .into_u32()
-                .copied()
-                .expect("Expected column 1 to be a uint32!"),
-            Level: row
-                .columns[2]
-                .into_u32()
-                .copied()
-                .expect("Expected column 2 to be a uint32!"),
-            Category: row
-                .columns[0]
-                .into_u8()
-                .copied()
-                .expect("Expected column 0 to be a uint8!"),
+            Description: row.columns[3].into_string().cloned()?,
+            Content: row.columns[1].into_u32().copied()?,
+            Level: row.columns[2].into_u32().copied()?,
+            Category: row.columns[0].into_u8().copied()?,
         })
     }
 }
@@ -82,12 +78,8 @@ impl<'a> IntoIterator for &'a MKDRelicGrowth2ContentListSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct MKDRelicGrowth2ContentListRow {
-    ///""
     pub Description: SeString,
-    ///""
     pub Content: u32,
-    ///""
     pub Level: u32,
-    ///""
     pub Category: u8,
 }

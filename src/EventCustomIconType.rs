@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -22,12 +22,71 @@ pub struct EventCustomIconTypeSheet {
 impl EventCustomIconTypeSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 32u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 51usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("EventCustomIconType")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "EventCustomIconType", language)?;
         Ok(Self { sheet })
     }
@@ -52,281 +111,77 @@ impl StructuredSheet for EventCustomIconTypeSheet {
         Some(Self::Row {
             Icons: [
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[0]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 0 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[10]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 10 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[20]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 20 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[30]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 30 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[40]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 40 to be a uint32!"),
+                    AnnounceQuest: row.columns[0].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[10].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[20].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[30].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[40].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[1]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 1 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[11]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 11 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[21]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 21 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[31]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 31 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[41]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 41 to be a uint32!"),
+                    AnnounceQuest: row.columns[1].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[11].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[21].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[31].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[41].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[2]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 2 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[12]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 12 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[22]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 22 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[32]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 32 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[42]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 42 to be a uint32!"),
+                    AnnounceQuest: row.columns[2].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[12].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[22].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[32].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[42].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[3]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 3 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[13]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 13 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[23]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 23 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[33]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 33 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[43]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 43 to be a uint32!"),
+                    AnnounceQuest: row.columns[3].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[13].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[23].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[33].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[43].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[4]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 4 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[14]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 14 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[24]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 24 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[34]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 34 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[44]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 44 to be a uint32!"),
+                    AnnounceQuest: row.columns[4].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[14].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[24].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[34].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[44].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[5]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 5 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[15]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 15 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[25]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 25 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[35]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 35 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[45]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 45 to be a uint32!"),
+                    AnnounceQuest: row.columns[5].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[15].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[25].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[35].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[45].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[6]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 6 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[16]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 16 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[26]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 26 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[36]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 36 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[46]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 46 to be a uint32!"),
+                    AnnounceQuest: row.columns[6].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[16].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[26].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[36].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[46].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[7]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 7 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[17]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 17 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[27]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 27 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[37]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 37 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[47]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 47 to be a uint32!"),
+                    AnnounceQuest: row.columns[7].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[17].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[27].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[37].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[47].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[8]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 8 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[18]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 18 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[28]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 28 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[38]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 38 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[48]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 48 to be a uint32!"),
+                    AnnounceQuest: row.columns[8].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[18].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[28].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[38].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[48].into_u32().copied()?,
                 },
                 IconsElement {
-                    AnnounceQuest: row
-                        .columns[9]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 9 to be a uint32!"),
-                    AnnounceQuestLocked: row
-                        .columns[19]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 19 to be a uint32!"),
-                    MapAnnounceQuest1: row
-                        .columns[29]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 29 to be a uint32!"),
-                    MapAnnounceQuestLocked: row
-                        .columns[39]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 39 to be a uint32!"),
-                    MapAnnounceQuest2: row
-                        .columns[49]
-                        .into_u32()
-                        .copied()
-                        .expect("Expected column 49 to be a uint32!"),
+                    AnnounceQuest: row.columns[9].into_u32().copied()?,
+                    AnnounceQuestLocked: row.columns[19].into_u32().copied()?,
+                    MapAnnounceQuest1: row.columns[29].into_u32().copied()?,
+                    MapAnnounceQuestLocked: row.columns[39].into_u32().copied()?,
+                    MapAnnounceQuest2: row.columns[49].into_u32().copied()?,
                 },
             ],
-            Unknown0: row
-                .columns[50]
-                .into_u8()
-                .copied()
-                .expect("Expected column 50 to be a uint8!"),
+            Unknown0: row.columns[50].into_u8().copied()?,
         })
     }
 }
@@ -342,8 +197,6 @@ impl<'a> IntoIterator for &'a EventCustomIconTypeSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct EventCustomIconTypeRow {
-    ///""
     pub Icons: [IconsElement; 10],
-    ///""
     pub Unknown0: u8,
 }

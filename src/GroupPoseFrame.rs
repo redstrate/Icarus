@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,30 @@ pub struct GroupPoseFrameSheet {
 impl GroupPoseFrameSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 10usize] = [
+        ColumnDataType::Int32,
+        ColumnDataType::Int32,
+        ColumnDataType::String,
+        ColumnDataType::Int32,
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt8,
+        ColumnDataType::UInt32,
+        ColumnDataType::Int32,
+        ColumnDataType::String,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("GroupPoseFrame")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "GroupPoseFrame", language)?;
         Ok(Self { sheet })
     }
@@ -42,56 +60,16 @@ impl StructuredSheet for GroupPoseFrameSheet {
     type Row = GroupPoseFrameRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            Text: row
-                .columns[9]
-                .into_string()
-                .cloned()
-                .expect("Expected column 9 to be a string!"),
-            GridText: row
-                .columns[2]
-                .into_string()
-                .cloned()
-                .expect("Expected column 2 to be a string!"),
-            Unknown0: row
-                .columns[4]
-                .into_u32()
-                .copied()
-                .expect("Expected column 4 to be a uint32!"),
-            UnlockCriteria: row
-                .columns[7]
-                .into_u32()
-                .copied()
-                .expect("Expected column 7 to be a uint32!"),
-            Unknown1: row
-                .columns[0]
-                .into_i32()
-                .copied()
-                .expect("Expected column 0 to be a int32!"),
-            Image: row
-                .columns[1]
-                .into_i32()
-                .copied()
-                .expect("Expected column 1 to be a int32!"),
-            Unknown2: row
-                .columns[3]
-                .into_i32()
-                .copied()
-                .expect("Expected column 3 to be a int32!"),
-            Festival: row
-                .columns[8]
-                .into_i32()
-                .copied()
-                .expect("Expected column 8 to be a int32!"),
-            SortKey: row
-                .columns[5]
-                .into_u8()
-                .copied()
-                .expect("Expected column 5 to be a uint8!"),
-            UnlockType: row
-                .columns[6]
-                .into_u8()
-                .copied()
-                .expect("Expected column 6 to be a uint8!"),
+            Text: row.columns[9].into_string().cloned()?,
+            GridText: row.columns[2].into_string().cloned()?,
+            Unknown0: row.columns[4].into_u32().copied()?,
+            UnlockCriteria: row.columns[7].into_u32().copied()?,
+            Unknown1: row.columns[0].into_i32().copied()?,
+            Image: row.columns[1].into_i32().copied()?,
+            Unknown2: row.columns[3].into_i32().copied()?,
+            Festival: row.columns[8].into_i32().copied()?,
+            SortKey: row.columns[5].into_u8().copied()?,
+            UnlockType: row.columns[6].into_u8().copied()?,
         })
     }
 }
@@ -107,23 +85,14 @@ impl<'a> IntoIterator for &'a GroupPoseFrameSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct GroupPoseFrameRow {
-    ///""
     pub Text: SeString,
-    ///""
     pub GridText: SeString,
-    ///""
     pub Unknown0: u32,
-    ///""
     pub UnlockCriteria: u32,
-    ///""
     pub Unknown1: i32,
-    ///""
     pub Image: i32,
-    ///""
     pub Unknown2: i32,
-    ///""
     pub Festival: i32,
-    ///""
     pub SortKey: u8,
     ///"1 = Quest\n /// 2 = UnlockLink\n /// 3 = InstanceContent unlocked\n /// 4 = InstanceContent completed\n /// 5 = Emote unlocked\n /// 6 = Companion unlocked\n /// 7 = Mount unlocked\n /// 8 = Ornament unlocked\n /// 9 = FramersKit unlocked\n /// 10 = Always available\n /// "
     pub UnlockType: u8,

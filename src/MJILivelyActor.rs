@@ -3,7 +3,7 @@
 use crate::{StructuredSheet, StructuredSheetIterator};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
-    exd::EXD, exh::{EXH, ExcelColumnDefinition},
+    exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
@@ -14,12 +14,26 @@ pub struct MJILivelyActorSheet {
 impl MJILivelyActorSheet {
     /// The ID of the first row, on the first page.
     pub const STARTING_ROW: u32 = 0u32;
+    /// Used to check if the EXD is compatible with this version of Icarus.
+    const EXPECTED_COLUMN_TYPES: [ColumnDataType; 6usize] = [
+        ColumnDataType::UInt32,
+        ColumnDataType::UInt16,
+        ColumnDataType::Float32,
+        ColumnDataType::Float32,
+        ColumnDataType::Float32,
+        ColumnDataType::Float32,
+    ];
     /// Read the sheet from a `ResourceResolver`.
     pub fn read_from(
         resolver: &mut ResourceResolver,
         language: Language,
     ) -> Result<Self, Error> {
         let exh = resolver.read_excel_sheet_header("MJILivelyActor")?;
+        if exh.column_definitions.iter().map(|x| x.data_type).collect::<Vec<_>>()
+            != Self::EXPECTED_COLUMN_TYPES
+        {
+            return Err(Error::InvalidFile);
+        }
         let sheet = resolver.read_excel_sheet(&exh, "MJILivelyActor", language)?;
         Ok(Self { sheet })
     }
@@ -42,36 +56,12 @@ impl StructuredSheet for MJILivelyActorSheet {
     type Row = MJILivelyActorRow;
     fn read_row(&self, row: &Row) -> Option<Self::Row> {
         Some(Self::Row {
-            X: row
-                .columns[2]
-                .into_f32()
-                .copied()
-                .expect("Expected column 2 to be a float32!"),
-            Y: row
-                .columns[3]
-                .into_f32()
-                .copied()
-                .expect("Expected column 3 to be a float32!"),
-            Z: row
-                .columns[4]
-                .into_f32()
-                .copied()
-                .expect("Expected column 4 to be a float32!"),
-            Rot: row
-                .columns[5]
-                .into_f32()
-                .copied()
-                .expect("Expected column 5 to be a float32!"),
-            ENPC: row
-                .columns[0]
-                .into_u32()
-                .copied()
-                .expect("Expected column 0 to be a uint32!"),
-            Behavior: row
-                .columns[1]
-                .into_u16()
-                .copied()
-                .expect("Expected column 1 to be a uint16!"),
+            X: row.columns[2].into_f32().copied()?,
+            Y: row.columns[3].into_f32().copied()?,
+            Z: row.columns[4].into_f32().copied()?,
+            Rot: row.columns[5].into_f32().copied()?,
+            ENPC: row.columns[0].into_u32().copied()?,
+            Behavior: row.columns[1].into_u16().copied()?,
         })
     }
 }
@@ -87,16 +77,10 @@ impl<'a> IntoIterator for &'a MJILivelyActorSheet {
 }
 #[derive(Clone, Debug, PartialEq)]
 pub struct MJILivelyActorRow {
-    ///""
     pub X: f32,
-    ///""
     pub Y: f32,
-    ///""
     pub Z: f32,
-    ///""
     pub Rot: f32,
-    ///""
     pub ENPC: u32,
-    ///""
     pub Behavior: u16,
 }
