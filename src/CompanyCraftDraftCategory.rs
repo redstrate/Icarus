@@ -1,6 +1,6 @@
 //! This file is auto-generated, do not edit it manually! This is generated based on the schema from https://github.com/xivdev/EXDSchema.
 #![allow(warnings)]
-use crate::{StructuredSheet, StructuredSheetIterator};
+use crate::{StructuredSheet, StructuredSheetIterator, DisplayableSheet};
 use physis::{
     Error, resource::{Resource, ResourceResolver},
     exd::EXD, exh::{EXH, ExcelColumnDefinition, ColumnDataType},
@@ -90,6 +90,12 @@ impl<'a> IntoIterator for &'a CompanyCraftDraftCategorySheet {
             sheet: self,
             iterator: (&self.sheet).into_iter(),
         }
+    }
+}
+impl DisplayableSheet for CompanyCraftDraftCategorySheet {
+    fn display(&self, row_id: u32) -> Option<String> {
+        let row = self.row(row_id)?;
+        Some(row.Name.to_string())
     }
 }
 #[derive(Clone, Debug, PartialEq)]
