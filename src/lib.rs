@@ -2376,8 +2376,6 @@ pub mod XBMEntrance;
 pub mod XBMItem;
 #[cfg(feature = "XBMItemType")]
 pub mod XBMItemType;
-#[cfg(feature = "XBMPet")]
-pub mod XBMPet;
 #[cfg(feature = "XBMPetParamGrow")]
 pub mod XBMPetParamGrow;
 #[cfg(feature = "XBMRandomStageEvent")]

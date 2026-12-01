@@ -90,7 +90,7 @@ impl<'a> IntoIterator for &'a StatusLoopVFXSheet {
 impl DisplayableSheet for StatusLoopVFXSheet {
     fn display(&self, row_id: u32) -> Option<String> {
         let row = self.row(row_id)?;
-        Some(row.VFX.to_string())
+        Some(format!("{:?}", row.VFX))
     }
 }
 #[derive(Clone, Debug, PartialEq)]
