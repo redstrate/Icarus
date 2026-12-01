@@ -17,7 +17,7 @@ pub struct EventParametersElement {
     pub WidgetType: u8,
     pub IsAutoShake: bool,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct FateEventSheet {
     sheet: Sheet,
 }

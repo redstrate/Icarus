@@ -12,7 +12,7 @@ pub struct OpenContentDataElement {
     pub CandidateName: u32,
     pub Content: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct OpenContentSheet {
     sheet: Sheet,
 }

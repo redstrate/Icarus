@@ -28,7 +28,7 @@ pub struct StoryListenerElement {
     pub SequenceBegin: u16,
     pub SequenceEnd: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct StorySheet {
     sheet: Sheet,
 }

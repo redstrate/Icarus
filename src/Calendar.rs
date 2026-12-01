@@ -12,7 +12,7 @@ pub struct CalendarStructElement {
     pub Month: u8,
     pub Day: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct CalendarSheet {
     sheet: Sheet,
 }

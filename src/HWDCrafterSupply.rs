@@ -24,7 +24,7 @@ pub struct HWDCrafterSupplyParamsElement {
     pub Unknown0: u8,
     pub TermName: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct HWDCrafterSupplySheet {
     sheet: Sheet,
 }

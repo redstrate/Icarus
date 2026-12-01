@@ -21,7 +21,7 @@ pub struct RankParamsElement {
     pub Unknown1: i32,
     pub Quest: i32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SatisfactionNpcSheet {
     sheet: Sheet,
 }

@@ -15,7 +15,7 @@ pub struct LandSetElement {
     pub InitialPrice: u32,
     pub PlotSize: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct HousingLandSetSheet {
     sheet: Sheet,
 }

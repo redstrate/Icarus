@@ -25,7 +25,7 @@ pub struct HugeCraftworksRewardParamElement {
     pub RewardQuantity: [u8; 2],
     pub RewardHQ: [bool; 2],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct HugeCraftworksNpcSheet {
     sheet: Sheet,
 }

@@ -12,7 +12,7 @@ pub struct VariablesElement {
     pub Name: SeString,
     pub Value: u32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct OpeningSheet {
     sheet: Sheet,
 }

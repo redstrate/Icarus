@@ -19,7 +19,7 @@ pub struct ExpeditionParamsElement {
     pub PercentTacticalMet: u8,
     pub PercentAllMet: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct GcArmyExpeditionSheet {
     sheet: Sheet,
 }

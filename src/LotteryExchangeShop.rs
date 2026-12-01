@@ -14,7 +14,7 @@ pub struct LotteryExchangeParamsElement {
     pub Unknown0: u8,
     pub Unknown1: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct LotteryExchangeShopSheet {
     sheet: Sheet,
 }

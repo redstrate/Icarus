@@ -12,7 +12,7 @@ pub struct VillageAppearanceDataElement {
     pub UnknownParam: u32,
     pub SGB: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct MJIVillageAppearanceSGSheet {
     sheet: Sheet,
 }

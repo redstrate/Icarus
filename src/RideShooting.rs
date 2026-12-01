@@ -24,7 +24,7 @@ pub struct RideShootingParamsElement {
     pub Unknown9: u8,
     pub Unknown10: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct RideShootingSheet {
     sheet: Sheet,
 }

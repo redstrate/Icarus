@@ -17,7 +17,7 @@ pub struct OvooDataElement {
     pub Unknown1: u8,
     pub Unknown2: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct Frontline03Sheet {
     sheet: Sheet,
 }

@@ -12,7 +12,7 @@ pub struct ObjectiveIconElement {
     pub LayoutId: u32,
     pub Icon: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct FateSheet {
     sheet: Sheet,
 }

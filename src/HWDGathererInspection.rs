@@ -16,7 +16,7 @@ pub struct HWDGathererInspectionDataElement {
     pub AmountRequired: u8,
     pub Phase: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct HWDGathererInspectionSheet {
     sheet: Sheet,
 }

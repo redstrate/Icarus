@@ -16,7 +16,7 @@ pub struct DefaultTalkParamsElement {
     pub Unknown3: u8,
     pub Unknown4: bool,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct DefaultTalkSheet {
     sheet: Sheet,
 }

@@ -13,7 +13,7 @@ pub struct LevelRewardsElement {
     pub Unknown0: i32,
     pub LevelRewardCount: [u16; 2],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct PvPSeriesSheet {
     sheet: Sheet,
 }

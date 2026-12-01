@@ -18,7 +18,7 @@ pub struct CompanyLeveStructElement {
     pub ItemDropRate: u8,
     pub NumOfAppearance: [u8; 8],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct CompanyLeveSheet {
     sheet: Sheet,
 }

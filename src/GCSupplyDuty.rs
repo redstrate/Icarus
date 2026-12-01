@@ -12,7 +12,7 @@ pub struct SupplyDataElement {
     pub Item: [i32; 3],
     pub ItemCount: [u8; 3],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct GCSupplyDutySheet {
     sheet: Sheet,
 }

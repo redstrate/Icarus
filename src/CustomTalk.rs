@@ -12,7 +12,7 @@ pub struct ScriptElement {
     pub ScriptInstruction: SeString,
     pub ScriptArg: u32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct CustomTalkSheet {
     sheet: Sheet,
 }

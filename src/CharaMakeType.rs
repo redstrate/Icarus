@@ -39,7 +39,7 @@ pub struct EquipmentElement {
     pub Weapon: u64,
     pub SubWeapon: u64,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct CharaMakeTypeSheet {
     sheet: Sheet,
 }

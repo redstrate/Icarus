@@ -12,7 +12,7 @@ pub struct StagesElement {
     pub RequiredAmount: [u16; 7],
     pub MaxAmount: [u16; 7],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct WKSCosmoToolDataAmountSheet {
     sheet: Sheet,
 }

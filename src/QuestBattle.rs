@@ -12,7 +12,7 @@ pub struct QuestBattleParamsElement {
     pub ScriptInstruction: SeString,
     pub ScriptValue: u32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct QuestBattleSheet {
     sheet: Sheet,
 }

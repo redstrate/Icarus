@@ -25,7 +25,7 @@ pub struct ItemElement {
     pub Order: u8,
     pub ReceiveHq: [bool; 2],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SpecialShopSheet {
     sheet: Sheet,
 }

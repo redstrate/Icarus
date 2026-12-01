@@ -12,7 +12,7 @@ pub struct QuestRedoParamElement {
     pub Quest: u32,
     pub UnknownParam: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct QuestRedoSheet {
     sheet: Sheet,
 }

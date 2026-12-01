@@ -15,7 +15,7 @@ pub struct UnknownStructElement {
     pub Unknown4: u16,
     pub Unknown5: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SequentialEventSheet {
     sheet: Sheet,
 }

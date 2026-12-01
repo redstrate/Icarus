@@ -13,7 +13,7 @@ pub struct EffectsElement {
     pub Param2: u32,
     pub Type: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct QuestEffectSheet {
     sheet: Sheet,
 }

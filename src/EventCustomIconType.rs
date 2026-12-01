@@ -15,7 +15,7 @@ pub struct IconsElement {
     pub MapAnnounceQuestLocked: u32,
     pub MapAnnounceQuest2: u32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct EventCustomIconTypeSheet {
     sheet: Sheet,
 }

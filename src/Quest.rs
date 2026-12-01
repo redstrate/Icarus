@@ -40,7 +40,7 @@ pub struct TodoParamsElement {
     pub ToDoQty: u8,
     pub CountableNum: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct QuestSheet {
     sheet: Sheet,
 }

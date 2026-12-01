@@ -15,7 +15,7 @@ pub struct GFATEParamsElement {
     pub Unknown1: bool,
     pub Unknown2: bool,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct GFATESheet {
     sheet: Sheet,
 }

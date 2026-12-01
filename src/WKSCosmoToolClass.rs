@@ -19,7 +19,7 @@ pub struct TypesElement {
     pub Name: u16,
     pub CosmicName: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct WKSCosmoToolClassSheet {
     sheet: Sheet,
 }

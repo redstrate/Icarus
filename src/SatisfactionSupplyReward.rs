@@ -14,7 +14,7 @@ pub struct SatisfactionSupplyRewardDataElement {
     pub QuantityMid: u16,
     pub QuantityHigh: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SatisfactionSupplyRewardSheet {
     sheet: Sheet,
 }

@@ -13,7 +13,7 @@ pub struct ItemDataElement {
     pub Cost: u32,
     pub FCRankRequired: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct FccShopSheet {
     sheet: Sheet,
 }

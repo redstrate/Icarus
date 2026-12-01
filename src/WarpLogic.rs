@@ -12,7 +12,7 @@ pub struct WarpParamsElement {
     pub Function: SeString,
     pub Argument: u32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct WarpLogicSheet {
     sheet: Sheet,
 }

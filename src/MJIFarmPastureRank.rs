@@ -19,7 +19,7 @@ pub struct RankDataElement {
     pub Unknown6: u8,
     pub Unknown7: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct MJIFarmPastureRankSheet {
     sheet: Sheet,
 }

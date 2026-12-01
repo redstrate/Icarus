@@ -13,7 +13,7 @@ pub struct RelaysElement {
     pub ExitTerritory: u16,
     pub Cost: u16,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct TelepoRelaySheet {
     sheet: Sheet,
 }

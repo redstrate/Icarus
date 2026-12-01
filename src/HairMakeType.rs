@@ -29,7 +29,7 @@ pub struct FacialFeatureOptionElement {
     pub Option6: i32,
     pub Option7: i32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct HairMakeTypeSheet {
     sheet: Sheet,
 }

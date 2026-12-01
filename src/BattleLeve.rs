@@ -19,7 +19,7 @@ pub struct LeveDataElement {
     pub ItemDropRate: u8,
     pub NumOfAppearance: [u8; 8],
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct BattleLeveSheet {
     sheet: Sheet,
 }

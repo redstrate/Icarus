@@ -14,7 +14,7 @@ pub struct MemberParamsElement {
     pub Mental: u8,
     pub Tactical: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct GcArmyMemberGrowSheet {
     sheet: Sheet,
 }

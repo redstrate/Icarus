@@ -20,7 +20,7 @@ pub struct ItemElement {
     pub ScripReward: u8,
     pub HighScripMultiplier: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct BankaCraftWorksSupplySheet {
     sheet: Sheet,
 }

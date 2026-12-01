@@ -15,7 +15,7 @@ pub struct SpotElement {
     pub DirH: f32,
     pub DirV: f32,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SpectatorSheet {
     sheet: Sheet,
 }

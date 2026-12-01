@@ -7,7 +7,7 @@ use physis::{
     excel::{Sheet, Field, Row},
     Language, sestring::SeString,
 };
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct Frontline01Sheet {
     sheet: Sheet,
 }

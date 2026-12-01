@@ -17,7 +17,7 @@ pub struct SnipeDataElement {
     pub Unknown4: u8,
     pub Unknown5: u8,
 }
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct SnipeSheet {
     sheet: Sheet,
 }
